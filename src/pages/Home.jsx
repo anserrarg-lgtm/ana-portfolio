@@ -5476,7 +5476,17 @@ function ProjectTransition({ color, onClose, projectName, projectColor, onViewBe
             {/* 2026-10-20, a pedido de Ana: link real de Beacon (das-b2b.vercel.app)
                 para el panel blanco derecho del case -- antes quedaba undefined
                 (sin botón funcional) para cualquier proyecto que no fuera Theaveling. */}
-            <VerProductoBtn texto="Ver la app en vivo" width="200px" hoverWidth="220px" href={projectName === 'Theaveling' ? 'https://theaveling.vercel.app' : 'https://das-b2b.vercel.app'} />
+            {/* 2026-11-25, a pedido de Ana: en Theaveling este espacio pasa a tener
+                dos botones apilados (Desktop arriba, Mobile abajo) tomando la
+                misma dirección real y agregando ?vista=desktop y ?vista=mobile. */}
+            {projectName === 'Theaveling' ? (
+              <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '12px' }}>
+                <VerProductoBtn texto="Ver versión Desktop" width="200px" hoverWidth="220px" href="https://theaveling.vercel.app?vista=desktop" />
+                <VerProductoBtn texto="Ver versión Mobile" width="200px" hoverWidth="220px" href="https://theaveling.vercel.app?vista=mobile" />
+              </div>
+            ) : (
+              <VerProductoBtn texto="Ver la app en vivo" width="200px" hoverWidth="220px" href="https://das-b2b.vercel.app" />
+            )}
           </div>
         )}
       </div>
@@ -7580,7 +7590,7 @@ export default function Home() {
                     top:'-52px',
                     marginLeft:'-8px'
                   }}>
-                    <VerProductoBtn texto="Ver la app en vivo" width="200px" hoverWidth="220px" href="https://theaveling.vercel.app" />
+                    <VerProductoBtn texto="Ver la app en vivo" width="200px" hoverWidth="220px" href="https://theaveling.vercel.app?vista=mobile" />
                   </div>
                 </div>
               )}
