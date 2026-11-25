@@ -5476,17 +5476,7 @@ function ProjectTransition({ color, onClose, projectName, projectColor, onViewBe
             {/* 2026-10-20, a pedido de Ana: link real de Beacon (das-b2b.vercel.app)
                 para el panel blanco derecho del case -- antes quedaba undefined
                 (sin botón funcional) para cualquier proyecto que no fuera Theaveling. */}
-            {/* 2026-11-25, a pedido de Ana: en Theaveling este espacio pasa a tener
-                dos botones apilados (Desktop arriba, Mobile abajo) tomando la
-                misma dirección real y agregando ?vista=desktop y ?vista=mobile. */}
-            {projectName === 'Theaveling' ? (
-              <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '12px' }}>
-                <VerProductoBtn texto="Ver versión Desktop" width="200px" hoverWidth="220px" href="https://theaveling.vercel.app?vista=desktop" />
-                <VerProductoBtn texto="Ver versión Mobile" width="200px" hoverWidth="220px" href="https://theaveling.vercel.app?vista=mobile" />
-              </div>
-            ) : (
-              <VerProductoBtn texto="Ver la app en vivo" width="200px" hoverWidth="220px" href="https://das-b2b.vercel.app" />
-            )}
+            <VerProductoBtn texto="Ver la app en vivo" width="200px" hoverWidth="220px" href={projectName === 'Theaveling' ? 'https://theaveling.vercel.app' : 'https://das-b2b.vercel.app'} />
           </div>
         )}
       </div>
@@ -5519,17 +5509,6 @@ function ProjectTransition({ color, onClose, projectName, projectColor, onViewBe
 }
 
 export default function Home() {
-  // 2026-10-20, a pedido de Ana: en vez de intentar un rediseño responsive
-  // completo de todo el portfolio (una sola página gigante con estilos
-  // inline pensados para desktop), se muestra una pantalla de "abre esto en
-  // desktop" por debajo de 768px de ancho. Ese corte deja pasar tablets en
-  // vertical (iPad = 768px) y laptops pequeñas, y solo tapa celulares.
-  const [isMobileGate, setIsMobileGate] = React.useState(() => typeof window !== 'undefined' && window.innerWidth < 768)
-  React.useEffect(() => {
-    const checkWidth = () => setIsMobileGate(window.innerWidth < 768)
-    window.addEventListener('resize', checkWidth)
-    return () => window.removeEventListener('resize', checkWidth)
-  }, [])
   const [activeLink, setActiveLink] = React.useState('Intro')
   const [projectTransition, setProjectTransition] = React.useState(null)
   const [scrolled, setScrolled] = React.useState(false)
@@ -5949,9 +5928,6 @@ export default function Home() {
   const conectemosProgressRef = React.useRef(0)
   const conectemosAutoRef = React.useRef(false)
   const [emailCopied, setEmailCopied] = React.useState(false)
-  // Botón de copiar link en la pantalla de "abre esto en desktop" (ver
-  // isMobileGate): mismo patrón de copyEmail/emailCopied más abajo.
-  const [gateLinkCopied, setGateLinkCopied] = React.useState(false)
 
   React.useEffect(() => {
     // El favicon NO es hijo del panel negro: es un elemento aparte, fijo en
@@ -6341,39 +6317,6 @@ export default function Home() {
     }
   }
 
-  // Copia el link del portfolio en la pantalla de "abre esto en desktop"
-  // (isMobileGate) -- mismo patrón de copyEmail de arriba.
-  const copyGateLink = () => {
-    const text = window.location.href
-    const showCopied = () => {
-      setGateLinkCopied(true)
-      setTimeout(() => setGateLinkCopied(false), 1500)
-    }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(showCopied).catch(() => {
-        const ta = document.createElement('textarea')
-        ta.value = text
-        ta.style.position = 'fixed'
-        ta.style.opacity = '0'
-        document.body.appendChild(ta)
-        ta.select()
-        try { document.execCommand('copy') } catch (err) {}
-        document.body.removeChild(ta)
-        showCopied()
-      })
-    } else {
-      const ta = document.createElement('textarea')
-      ta.value = text
-      ta.style.position = 'fixed'
-      ta.style.opacity = '0'
-      document.body.appendChild(ta)
-      ta.select()
-      try { document.execCommand('copy') } catch (err) {}
-      document.body.removeChild(ta)
-      showCopied()
-    }
-  }
-
   const typeProjectsText = () => {
     if (typingIntervalRef.current) {
       clearTimeout(typingIntervalRef.current)
@@ -6690,82 +6633,6 @@ export default function Home() {
     window.addEventListener('wheel', handleWheel, { passive: false })
     return () => window.removeEventListener('wheel', handleWheel)
   }, [phase])
-
-  // 2026-10-20, a pedido de Ana: por debajo de 768px (celulares), en vez de
-  // montar todo el portfolio (pensado para desktop, sin ningún media query),
-  // se muestra esta pantalla -- mismo video del footer (conectemos-koi.mp4)
-  // de fondo a toda pantalla, velo oscuro encima para contraste, y una card
-  // brutalista centrada (mismo estilo que el nav/los botones: fondo crema,
-  // borde negro 1px, sombra dura offset) con el mensaje + un botón de copiar
-  // link para que quien abrió desde el celular lo tenga a la mano y lo abra
-  // después en su compu.
-  if (isMobileGate) {
-    return (
-      <div style={{position:'fixed', inset:0, width:'100vw', height:'100vh', background:'#000', overflow:'hidden'}}>
-        <video
-          src="/videos/conectemos-koi.mp4"
-          autoPlay loop muted playsInline
-          style={{position:'absolute', inset:0, width:'100%', height:'100%', objectFit:'cover'}}
-        />
-        <div style={{position:'absolute', inset:0, background:'rgba(10,10,10,0.45)'}}/>
-        <div style={{position:'absolute', inset:0, display:'flex', alignItems:'center', justifyContent:'center', padding:'24px'}}>
-          <div style={{
-            background:'#F5F2EE',
-            border:'1px solid #1A1A1A',
-            boxShadow:'2px 2px 0px #1A1A1A',
-            padding:'64px 28px',
-            width:'280px',
-            minHeight:'360px',
-            display:'flex',
-            flexDirection:'column',
-            alignItems:'center',
-            justifyContent:'center',
-            textAlign:'center',
-            transform:'translateY(-30px)'
-          }}>
-            <p style={{fontFamily:"'Plus Jakarta Sans', sans-serif", fontWeight:600, fontSize:'20px', color:'#1A1A1A', lineHeight:1.4, margin:0}}>
-              Hecho para pantallas grandes.
-            </p>
-            <p style={{fontFamily:"'Plus Jakarta Sans', sans-serif", fontWeight:400, fontSize:'15px', color:'#1A1A1A', lineHeight:1.5, margin:'16px 0 0'}}>
-              Vale la pena abrir este link desde tu compu.
-            </p>
-            <div style={{display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', gap:'8px', marginTop:'46px'}}>
-              <button
-                onClick={copyGateLink}
-                aria-label={gateLinkCopied ? 'Link copiado' : 'Copiar link'}
-                title={gateLinkCopied ? 'Copiado' : 'Copiar link'}
-                style={{
-                  background:'transparent',
-                  border:'none',
-                  padding:0,
-                  flexShrink:0,
-                  display:'flex', alignItems:'center', justifyContent:'center',
-                  cursor:'pointer'
-                }}
-              >
-                {gateLinkCopied ? (
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1A1A1A" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                    <polyline points="20 6 9 17 4 12"/>
-                  </svg>
-                ) : (
-                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#1A1A1A" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                    <rect x="9" y="9" width="13" height="13" rx="2"/>
-                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
-                  </svg>
-                )}
-              </button>
-              <span
-                onClick={copyGateLink}
-                style={{fontFamily:"'Plus Jakarta Sans', sans-serif", fontWeight:400, fontSize:'13px', letterSpacing:'0.02em', color:'#1A1A1A', textDecoration:'underline', cursor:'pointer'}}
-              >
-                {gateLinkCopied ? 'Copiado' : 'Copiar link'}
-              </span>
-            </div>
-          </div>
-        </div>
-      </div>
-    )
-  }
 
   return (
     <div style={{background:'#F5F2EE', minHeight:'100vh', color:'#1A1A1A', fontFamily:'sans-serif', paddingTop:'200px', overflowY: phase === 'projects' ? 'auto' : 'hidden', overflowX:'hidden', height: phase === 'projects' ? 'auto' : '100vh'}}>
@@ -7590,7 +7457,7 @@ export default function Home() {
                     top:'-52px',
                     marginLeft:'-8px'
                   }}>
-                    <VerProductoBtn texto="Ver la app en vivo" width="200px" hoverWidth="220px" href="https://theaveling.vercel.app?vista=mobile" />
+                    <VerProductoBtn texto="Ver la app en vivo" width="200px" hoverWidth="220px" href="https://theaveling.vercel.app" />
                   </div>
                 </div>
               )}
