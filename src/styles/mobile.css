@@ -1,0 +1,2741 @@
+/* ============================================
+   MOBILE PORTFOLIO — mobile.css
+   Aplica solo en pantallas <= 768px (MobileHome.jsx)
+   ============================================ */
+
+/* ---- Reset / Base ---- */
+html.mbl-active,
+html.mbl-active body,
+html.mbl-active #root {
+  height: auto;
+  overflow: visible;
+}
+
+.mbl-root {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: #F5F2EE;
+  color: #1A1A1A;
+  overflow-y: auto;
+  overflow-x: hidden;
+  min-height: 100dvh;
+  width: 100%;
+  /* Compensa la altura de la nav fija (fixed) para que el contenido no
+     quede por debajo de ella. */
+  padding-top: 72px;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ---- Splash / blackout de entrada (igual que desktop) ---- */
+.mbl-splash__panel {
+  position: fixed;
+  inset: 0;
+  background: #0A0A0A;
+  z-index: 99999;
+  transform: translateY(0);
+  transition: transform 1.6s cubic-bezier(0.76, 0, 0.24, 1);
+  pointer-events: none;
+}
+
+.mbl-splash__panel.is-closing {
+  transform: translateY(-100%);
+}
+
+.mbl-splash__favicon-wrap {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 100000;
+  pointer-events: none;
+}
+
+.mbl-splash__favicon {
+  width: 64px;
+  height: 64px;
+  image-rendering: -webkit-optimize-contrast;
+  opacity: 1;
+  filter: blur(0);
+  transition: opacity 0.8s ease, filter 0.8s ease;
+}
+
+.mbl-splash__favicon.is-pulsing {
+  animation: faviconPulse 1.5s ease-in-out infinite;
+}
+
+.mbl-splash__favicon.is-closing {
+  opacity: 0;
+  filter: blur(10px);
+}
+
+/* ---- Cursor de tipeo ---- */
+.mbl-cursor {
+  display: inline-block;
+  width: 1px;
+  height: 12px;
+  background: currentColor;
+  margin-left: 2px;
+  vertical-align: middle;
+  animation: blink 1s step-end infinite;
+}
+
+/* Cursor de las working notes: solo mientras escribe (como en desktop) */
+.mbl-cursor--notes {
+  width: 2px;
+  height: 14px;
+  background: rgba(26, 26, 26, 0.5);
+  animation: none;
+}
+
+/* ---- Nav con menú hamburguesa (brutalista, fija) ---- */
+/* La barra queda fija y lleva el marco brutalista (borde duro + sombra
+   offset) desde el principio, igual que la nav del intro de desktop. */
+.mbl-nav {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 8px 0 0;
+  background: #F5F2EE;
+  border: 1px solid #1A1A1A;
+  box-shadow: 2px 2px 0 #1A1A1A;
+}
+
+.mbl-nav__name,
+.mbl-menu__brand {
+  /* Igual que desktop: el nombre va en su propia celda y una línea vertical
+     a la derecha lo separa del resto. Mismo formato de dos líneas
+     ("Ana María" / "Serrano"), Plus Jakarta Sans y peso 400. La misma celda
+     se usa en la nav y en el header del menú. */
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  padding: 8px 16px;
+  border-right: 1px solid #1A1A1A;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.2;
+  color: #1A1A1A;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* La celda del nombre en la nav es un botón que lleva a la intro: al tocarla
+   se comporta como un "pressed" (fondo negro, letra y línea blancas). */
+.mbl-nav__name {
+  background: transparent;
+  border: 0;
+  border-right: 1px solid #1A1A1A;
+  font-family: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mbl-nav__name:active {
+  background: #0A0A0A;
+  color: #F5F2EE;
+  border-right-color: #F5F2EE;
+}
+
+.mbl-nav__toggle {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  color: #1A1A1A;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  flex-shrink: 0;
+}
+
+.mbl-nav__toggle:active {
+  opacity: 0.6;
+}
+
+/* Variante oscura: la usan las páginas aparte con fondo negro ("Sobre mí").
+   Solo aporta el fondo y los colores claros; el marco brutalista lo anula
+   --minimal. */
+.mbl-nav--dark {
+  background: #0A0A0A;
+}
+
+.mbl-nav--dark .mbl-nav__name {
+  color: #F5F2EE;
+  border-right-color: #F5F2EE;
+}
+
+.mbl-nav--dark .mbl-nav__name:active {
+  background: #F5F2EE;
+  color: #0A0A0A;
+  border-right-color: #0A0A0A;
+}
+
+.mbl-nav--dark .mbl-nav__toggle {
+  color: #F5F2EE;
+}
+
+/* Nav de las páginas aparte ("Proyectos" / "Sobre mí"): minimalista, sin el
+   marco brutalista (borde duro + sombra) de la nav de la intro. Conserva el
+   fondo del color de la página para que el contenido no se lea por debajo al
+   hacer scroll; solo queda el botón de menú, alineado a la derecha. */
+.mbl-nav--minimal {
+  border: 0;
+  box-shadow: none;
+  justify-content: flex-end;
+  transition: background-color 0.2s ease;
+}
+
+/* Estado "encajado": al scrollear una página aparte, la barra de la nav se
+   desvanece (queda transparente y no intercepta toques, para no tapar el
+   contenido que pasa por debajo) y solo el cuadro de la hamburguesa sigue
+   visible, ahora con el marco brutalista de la nav de la intro: borde duro +
+   sombra offset, pero aplicados únicamente al cuadro, no a toda la barra. */
+.mbl-nav--boxed {
+  background: transparent;
+  pointer-events: none;
+}
+
+.mbl-nav--boxed .mbl-nav__toggle {
+  pointer-events: auto;
+  background: #F5F2EE;
+  border: 1px solid #1A1A1A;
+  box-shadow: 2px 2px 0 #1A1A1A;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+/* Sobre fondo negro ("Sobre mí"): el marco y la sombra se invierten a claros
+   y el cuadro se rellena con el negro de la página. */
+.mbl-nav--boxed.mbl-nav--dark .mbl-nav__toggle {
+  background: #0A0A0A;
+  border-color: #F5F2EE;
+  box-shadow: 2px 2px 0 #F5F2EE;
+}
+
+/* Panel del menú — pantalla completa en negro. Trae su propio header
+   (nombre a la izquierda + cerrar a la derecha, como los cases de desktop),
+   así que tapa la barra fija de la nav. */
+.mbl-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  background: #0A0A0A;
+  color: #F5F2EE;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: 24px 24px 48px;
+  overflow-y: auto;
+  animation: mbl-fade-up 0.2s ease both;
+}
+
+.mbl-menu__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 40px;
+}
+
+/* Mismo tratamiento que el nombre de la nav (celda, padding, línea vertical y
+   valores tipográficos); solo cambia el color al del panel oscuro. */
+.mbl-menu__brand {
+  border-right-color: #F5F2EE;
+  color: #F5F2EE;
+}
+
+/* Cerrar: mismo círculo con X que cierran los cases en desktop */
+.mbl-menu__close {
+  width: 32px;
+  height: 32px;
+  /* 1.5px para que el trazo del círculo coincida con el de la X. */
+  border: 1.5px solid #F5F2EE;
+  border-radius: 50%;
+  background: transparent;
+  color: #F5F2EE;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.mbl-menu__close:active {
+  background: #F5F2EE;
+  color: #0A0A0A;
+}
+
+.mbl-menu__links {
+  display: flex;
+  flex-direction: column;
+}
+
+.mbl-menu__link {
+  min-height: 54px;
+  display: flex;
+  align-items: center;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: #F5F2EE;
+  background: transparent;
+  border: none;
+  padding: 0 12px;
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+/* Estado activo: bloque relleno claro (igual para todos los links). */
+.mbl-menu__link.active {
+  background: #F5F2EE;
+  color: #0A0A0A;
+}
+
+/* Separador entre las secciones y los accesos (CV / LinkedIn) */
+.mbl-menu__divider {
+  height: 1px;
+  background: rgba(245, 242, 238, 0.35);
+  margin: 28px 0 24px;
+}
+
+.mbl-menu__extras {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Botón igual al "Ver la app en vivo" de desktop: píldora rectangular
+   + círculo con la flecha */
+.mbl-menu__extra {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mbl-menu__extra__pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 120px;
+  padding: 10px 16px;
+  background: transparent;
+  box-shadow: inset 0 0 0 1px #F5F2EE, 2px 2px 0 #F5F2EE;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  color: #F5F2EE;
+  white-space: nowrap;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.mbl-menu__extra__circle {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px #F5F2EE;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #F5F2EE;
+  flex-shrink: 0;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.mbl-menu__extra:active .mbl-menu__extra__pill,
+.mbl-menu__extra:active .mbl-menu__extra__circle {
+  background: #F5F2EE;
+  color: #0A0A0A;
+}
+
+/* ---- Sections ---- */
+.mbl-section {
+  padding: 48px 20px;
+  scroll-margin-top: 88px;
+}
+
+.mbl-section--dark {
+  background: #1A1A1A;
+  color: #F5F2EE;
+}
+
+.mbl-section--thea {
+  background: rgb(1, 20, 20);
+  color: #F5F2EE;
+}
+
+/* ---- Hero ---- */
+.mbl-hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(26, 26, 26, 0.6);
+  margin-bottom: 20px;
+}
+
+.mbl-hero__title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 700;
+  font-size: clamp(26px, 7vw, 38px);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: #1A1A1A;
+  margin-bottom: 20px;
+}
+
+.mbl-hero__title .mbl-hero__br {
+  display: inline-block;
+  padding: 2px 6px;
+  border: 1px solid rgba(26, 26, 26, 0.3);
+  border-radius: 6px;
+  position: relative;
+}
+
+.mbl-hero__title .mbl-accent-orange {
+  color: #FF6B35;
+}
+
+.mbl-hero__subtitle {
+  font-weight: 300;
+  font-size: 17px;
+  line-height: 1.65;
+  color: rgba(26, 26, 26, 0.7);
+  margin-bottom: 28px;
+}
+
+.mbl-hero__notes {
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: 300;
+  font-size: 12px;
+  line-height: 1.8;
+  color: rgba(26, 26, 26, 0.55);
+  white-space: pre-wrap;
+}
+
+/* ---- Section header ---- */
+.mbl-section-header {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(26, 26, 26, 0.45);
+  margin-bottom: 24px;
+}
+
+.mbl-section-header--light {
+  color: rgba(245, 242, 238, 0.4);
+}
+
+/* La sección de Proyectos va más pegada al hero: "> Projects/" y las cards
+   suben un poco hacia el hero. */
+.mbl-section--projects {
+  padding-top: 16px;
+}
+
+/* ---- Encabezado de Proyectos (igual al desktop: "> Projects/") ---- */
+.mbl-projects__head {
+  margin-bottom: 28px;
+}
+
+.mbl-projects__title {
+  display: flex;
+  align-items: center;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 700;
+  /* Mismo tamaño que el título grande del hero */
+  font-size: clamp(26px, 7vw, 38px);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: #1A1A1A;
+}
+
+/* Cursor que parpadea mientras se escribe "> Projects/". */
+.mbl-projects__caret {
+  display: inline-block;
+  width: 3px;
+  height: 1em;
+  margin-left: 4px;
+  background: #1A1A1A;
+  animation: blink 1s step-end infinite;
+}
+
+/* Nota bajo "> Projects/". Solo se muestra si se llega a Proyectos desde el
+   menú hamburguesa. */
+.mbl-projects__note {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 200;
+  font-size: 17px;
+  line-height: 1.65;
+  color: #1A1A1A;
+  margin-top: 16px;
+}
+
+/* ---- Proyecto card (home list) ----
+   Igual que las cards de desktop: sin marco redondeado ni sombra, la imagen
+   se ve completa (sin recortar) y el texto va plano sobre el fondo. */
+.mbl-project-card {
+  margin-bottom: 48px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mbl-project-card:active {
+  opacity: 0.92;
+}
+
+.mbl-project-card__img-wrap {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Imagen completa, sin recorte: igual que desktop (la foto casi cuadrada se
+   ve entera, en vez de recortada a 4:3). */
+.mbl-project-card__img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: filter 0.45s ease;
+}
+
+.mbl-project-card__img.is-dimmed {
+  filter: brightness(0.15);
+}
+
+/* "Momento" adaptado del hover de desktop: al entrar la card en pantalla,
+   la imagen se oscurece y aparece la frase insight tipeada. */
+.mbl-project-card__moment {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 32px;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+  pointer-events: none;
+}
+
+.mbl-project-card__moment.is-visible {
+  opacity: 1;
+}
+
+.mbl-project-card__moment-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13px;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.5);
+  margin-bottom: 8px;
+}
+
+.mbl-project-card__moment-text {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13px;
+  font-weight: 300;
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.75);
+  max-width: 280px;
+}
+
+.mbl-project-card__moment-cursor {
+  display: inline-block;
+  width: 1px;
+  height: 12px;
+  background: #fff;
+  margin-left: 2px;
+  vertical-align: middle;
+  animation: blink 1s step-end infinite;
+}
+
+.mbl-project-card__body {
+  padding: 16px 0 0;
+}
+
+.mbl-project-card__body > :first-child {
+  margin-top: 0;
+}
+
+/* Tags: línea fina y liviana, igual que desktop */
+.mbl-project-card__tags {
+  font-size: 13px;
+  font-weight: 240;
+  color: #1A1A1A;
+  line-height: 2;
+  margin-top: 16px;
+}
+
+/* Fila del nombre: el nombre a la izquierda y el botón "Ver la app en vivo"
+   a la derecha, en la misma línea (como en desktop). Si no entran, el botón
+   baja a la línea siguiente, alineado a la derecha, sin desbordar. */
+.mbl-project-card__name-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.mbl-project-card__name-row .mbl-btn {
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+/* Nombre grande (Beacon / Theaveling), igual que desktop */
+.mbl-project-card__name {
+  font-weight: 700;
+  font-size: 32px;
+  color: #1A1A1A;
+  line-height: 1.1;
+}
+
+/* Theaveling usa Sansita (igual que en desktop) */
+.mbl-project-card__name--thea {
+  font-family: 'Sansita', sans-serif;
+  color: #F31006;
+}
+
+/* Línea divisoria con su tirita vertical centrada, igual que desktop */
+.mbl-project-card__divider {
+  position: relative;
+  width: 100%;
+  height: 1px;
+  background: #1A1A1A;
+  margin-top: 18px;
+}
+
+.mbl-project-card__divider::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 1.5px;
+  height: 40px;
+  background: #1A1A1A;
+  transform: translate(-50%, -100%);
+}
+
+/* Huella no lleva nombre: lleva este titular en negrita, con el mismo
+   color que los nombres de Beacon y Theaveling (desktop: 36px). */
+.mbl-project-card__heading {
+  font-weight: 700;
+  font-size: 30px;
+  color: #1A1A1A;
+  line-height: 1.25;
+  margin-top: 8px;
+}
+
+.mbl-project-card__desc {
+  font-weight: 600;
+  font-size: 17px;
+  line-height: 1.6;
+  color: #1A1A1A;
+  margin-top: 8px;
+  margin-bottom: 20px;
+}
+
+/* La bitácora de Huella lleva el párrafo más liviano (desktop: peso 400). */
+.mbl-project-card__desc--soft {
+  font-weight: 400;
+}
+
+/* ---- Botón estilo desktop (píldora + círculo con sombra offset) ---- */
+.mbl-btn {
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  background: transparent;
+  border: none;
+  padding: 0;
+  font: inherit;
+}
+
+.mbl-btn__label {
+  display: inline-flex;
+  align-items: center;
+  padding: 12px 16px;
+  min-height: 46px;
+  background: #F5F2EE;
+  box-shadow: inset 0 0 0 1px #1A1A1A, 2px 2px 0 #1A1A1A;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  color: #1A1A1A;
+  white-space: nowrap;
+}
+
+.mbl-btn__circle {
+  width: 42px;
+  height: 42px;
+  background: #F5F2EE;
+  box-shadow: inset 0 0 0 1px #1A1A1A;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 6px;
+  flex-shrink: 0;
+}
+
+.mbl-btn:active .mbl-btn__label {
+  background: #1A1A1A;
+  color: #F5F2EE;
+}
+
+/* Ícono opcional dentro de la píldora (p. ej. Notion en "Contexto de
+   investigación"). Se pinta con `currentColor` (el mismo color de la letra del
+   botón) usando el png como máscara, así el logo toma ese blanco en vez de su
+   color original. */
+.mbl-btn__icon {
+  width: 16px;
+  height: 16px;
+  margin-right: 8px;
+  flex-shrink: 0;
+  background-color: currentColor;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+
+/* Variante compacta: va al lado del nombre en las cards del home. */
+.mbl-btn--sm .mbl-btn__label {
+  padding: 8px 11px;
+  min-height: 38px;
+  font-size: 12px;
+}
+
+.mbl-btn--sm .mbl-btn__circle {
+  width: 34px;
+  height: 34px;
+}
+
+/* Variante del CTA del panel del caso (mobile). Mismo tamaño que el botón de
+   las cards del home (.mbl-btn--sm), pero SIN relleno propio: el texto y el
+   contorno usan currentColor para amoldarse al fondo del panel (contorno
+   oscuro sobre el blanco de Beacon/Theaveling, claro sobre el gris de
+   Huella). */
+.mbl-btn--case {
+  margin-top: 6px;
+  color: inherit;
+  /* A pedido de Ana: en mobile el CTA del panel va al lado derecho. */
+  display: flex;
+  width: fit-content;
+  margin-left: auto;
+}
+
+.mbl-btn--case .mbl-btn__label {
+  padding: 8px 11px;
+  min-height: 38px;
+  font-size: 12px;
+  background: transparent;
+  box-shadow: inset 0 0 0 1px currentColor, 2px 2px 0 currentColor;
+  color: inherit;
+}
+
+.mbl-btn--case .mbl-btn__circle {
+  width: 34px;
+  height: 34px;
+  background: transparent;
+  box-shadow: inset 0 0 0 1px currentColor;
+  color: inherit;
+}
+
+/* Excepción Huella: su CTA conserva el relleno del botón del panel derecho
+   de su caso en desktop (crema #F5F2EE, con borde y tinta #1A1A1A). */
+.mbl-case--huella .mbl-btn--case .mbl-btn__label {
+  background: #F5F2EE;
+  box-shadow: inset 0 0 0 1px #1A1A1A, 2px 2px 0 #1A1A1A;
+  color: #1A1A1A;
+}
+
+.mbl-case--huella .mbl-btn--case .mbl-btn__circle {
+  background: #F5F2EE;
+  box-shadow: inset 0 0 0 1px #1A1A1A;
+  color: #1A1A1A;
+}
+
+/* ============================================
+   CASE STUDY OVERLAY
+   Estructura: panel de info ARRIBA, contenido visual ABAJO
+   (siguiendo la referencia de Viita Watches)
+   ============================================ */
+.mbl-case {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  /* Mismo fondo que el caso Beacon en desktop (#121716). Los textos
+     secundarios del caso usan blanco puro (como desktop en Beacon y
+     Theaveling), no el #F5F2EE del fondo del sitio. */
+  background: #121716;
+  color: #F5F2EE;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  display: flex;
+  flex-direction: column;
+}
+
+/* La cortina (destape de izquierda a derecha) NO va sobre todo el case: en
+   mobile el panel de info entra primero y sin cortina, y recién después se
+   destapa el contenido. El clip de abajo deja el contenido oculto hasta que
+   arranca la animación (.mbl-case__body--in / .mbl-case__nav--in). */
+@keyframes mbl-case-wipe {
+  from { clip-path: inset(0 100% 0 0); }
+  to   { clip-path: inset(0 0 0 0); }
+}
+
+.mbl-case--theaveling { background: rgb(1, 20, 20); }
+.mbl-case--huella { background: #F1F1F1; color: #1D1B20; }
+
+/* ---- Top info panel (referencia: panel oscuro con nombre, año, roles, CTA) ---- */
+.mbl-case__info {
+  /* 2026-11-28, a pedido de Ana: el contenido arrancaba muy pegado al borde
+     superior (y a la X de cerrar), así que se baja el texto (18px arriba).
+     2026-11-28 (2): el borde inferior quedaba muy pegado al botón; se sube el
+     padding de abajo de 6px a 16px para dar aire (el panel crece apenas). */
+  padding: 18px 20px 16px;
+  /* El panel es contenido normal: sube con el scroll (no queda pegado arriba
+     ni se oculta con animación). */
+  position: relative;
+  z-index: 10;
+  /* Panel blanco, igual que el panel derecho de desktop (Beacon y
+     Theaveling). Huella usa su gris (#56555A); ver override abajo. */
+  background: #FFFFFF;
+  /* Color base del panel: lo hereda el CTA del caso para amoldar su
+     contorno/texto al fondo (oscuro sobre blanco, claro sobre el gris de
+     Huella). Los demás textos del panel fijan su propio color. */
+  color: #1A1A1A;
+  flex-shrink: 0;
+  /* 2026-11-28, a pedido de Ana: los tres paneles deben medir igual y ser
+     compactos. Antes el alto dependía del contenido y variaba (Beacon tenía
+     una etiqueta más y un título más grande; Huella el título más chico).
+     Con espaciados y cuerpos ajustados más esta altura mínima común, los tres
+     paneles quedan del mismo tamaño y bastante más bajos. 2026-11-28 (2): al
+     apilar estado/rol/duración (como en desktop) el contenido pide unos px
+     más; se sube el alto mínimo para que entren apenas, sin quedar pegados. */
+  min-height: 180px;
+}
+
+.mbl-case--huella .mbl-case__info { background: #56555A; color: #F1F1F1; }
+
+/* ---- Controles flotantes del caso (al scrollear) ---- */
+.mbl-case__floats {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px;
+  /* La barra no se funde entera: cada control maneja su propia aparición (el
+     cerrar con un fade y la flecha con su "vuelo", ver JS). */
+  pointer-events: none;
+}
+
+.mbl-case__floats.is-visible > * {
+  pointer-events: auto;
+}
+
+.mbl-case__float-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: none;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  /* Al desprenderse del panel blanco, el botón pasa a relleno negro con
+     trazo e ícono blancos (Beacon / Theaveling). Así se lee sobre el fondo
+     oscuro del caso sin arrastrar el relleno claro del panel. */
+  background: #0A0A0A;
+  color: #F5F2EE;
+  box-shadow: inset 0 0 0 1.5px #F5F2EE;
+}
+
+.mbl-case--huella .mbl-case__float-btn {
+  background: #56555A;
+  color: #F1F1F1;
+  box-shadow: inset 0 0 0 1.5px #F1F1F1;
+}
+
+/* El cerrar se mantiene a la derecha (aunque no haya CTA) y se funde al
+   aparecer. */
+.mbl-case__float-close {
+  margin-left: auto;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.mbl-case__floats.is-visible .mbl-case__float-close {
+  opacity: 1;
+}
+
+/* La flecha bolita: oculta hasta que arranca el "vuelo" (lo anima el JS).
+   Mantiene su fill: solo se desliza, no se funde. */
+.mbl-case__float-cta {
+  opacity: 0;
+}
+
+.mbl-case__floats.is-visible .mbl-case__float-cta {
+  opacity: 1;
+}
+
+/* Solo este círculo (el que se desprende y vuela) lleva la flecha girada
+   hacia arriba: al estar solo, sin etiqueta, la diagonal ↗ marca "abre
+   enlace externo". El resto de los círculos del sitio mantienen la →. */
+.mbl-case__float-cta svg {
+  transform: rotate(-45deg);
+}
+
+
+.mbl-case__close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  /* z-index propio: el título entra con transform (crea un contexto de apilado
+     con z-index auto) y, como va después del botón en el DOM, se pintaba por
+     encima y se comía los toques -- por eso "cerrar" no respondía. */
+  z-index: 5;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  /* 1.5px para que el trazo del círculo coincida con el de la X. */
+  border: 1.5px solid #1A1A1A;
+  background: transparent;
+  color: #1A1A1A;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  flex-shrink: 0;
+}
+
+/* Sobre el panel gris de Huella (#56555A): la X y su círculo van claros. */
+.mbl-case--huella .mbl-case__close {
+  border-color: #F1F1F1;
+  color: #F1F1F1;
+}
+
+/* Etiquetas del panel de info: estado, rol y duración, en ese orden y con los
+   mismos pesos/colores que el panel derecho de desktop. 2026-11-28, a pedido
+   de Ana: ahora se apilan una arriba de la otra (antes iban en una sola fila),
+   igual que en el panel derecho de desktop, con 4px de aire entre líneas. */
+.mbl-case__meta-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+/* Pie del panel: estado/rol/duración arriba y el CTA debajo (apilados). El
+   CTA se mantiene al lado derecho del panel. */
+.mbl-case__footer {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.mbl-case__meta {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  line-height: 1.4;
+}
+
+.mbl-case__meta--status {
+  font-size: 12px;
+  font-weight: 300;
+  color: #888888;
+}
+
+.mbl-case__meta--role {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1A1A1A;
+}
+
+.mbl-case__meta--duration {
+  font-size: 13px;
+  font-weight: 300;
+  color: #1A1A1A;
+}
+
+.mbl-case--huella .mbl-case__meta--status { color: rgba(241, 241, 241, 0.6); }
+.mbl-case--huella .mbl-case__meta--role,
+.mbl-case--huella .mbl-case__meta--duration { color: #F1F1F1; }
+
+.mbl-case__title {
+  /* El título del panel blanco va en Plus Jakarta Sans (Beacon y Theaveling).
+     La Sansita es solo para el nombre del contenido de Theaveling. */
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 700;
+  font-size: clamp(28px, 8.5vw, 42px);
+  line-height: 1.0;
+  letter-spacing: -0.01em;
+  /* Texto oscuro sobre el panel blanco (Beacon y Theaveling), igual que el
+     nombre en el panel derecho de desktop. */
+  color: #1A1A1A;
+  margin-bottom: 2px;
+  word-break: break-word;
+}
+
+.mbl-case--huella .mbl-case__title {
+  color: #F1F1F1;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* ---- Entrada del panel de info (el contenido del panel derecho en desktop) ----
+   Misma coreografía que el panel blanco de desktop (`showRightContent`): el
+   título con un fundido + una subida corta (no deslizamiento completo, para
+   que no asome la colita de la "g"), las etiquetas y el bloque estado/rol/
+   duración destapándose desde arriba dentro de una ventana recortada y
+   escalonados 60ms, y el CTA y el cerrar con fundido. Se hace con @keyframes
+   (no con `transition`) a propósito:
+   así la animación corre SIEMPRE al entrar, sin depender de que el navegador
+   haya pintado antes el estado oculto (que era lo que hacía que el texto
+   apareciera "de golpe"). */
+
+/* Etiquetas del panel (✳ Channel Sales…), igual que el panel derecho de
+   desktop pero más chicas, para que el panel blanco ocupe menos alto. */
+.mbl-case__tags {
+  display: flex;
+  flex-wrap: wrap;
+  /* 2026-11-28, a pedido de Ana: separar más las etiquetas del título (el aire
+     de arriba pasa de 4px a 8px). Como el panel no debe crecer, esos +4px se
+     restan del margen inferior del bloque de estado/rol/duración (ver
+     .mbl-case__meta-wrap), así el alto total queda igual. */
+  gap: 6px;
+  margin-top: 8px;
+  margin-bottom: 8px;
+}
+
+.mbl-case__tag {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: #1A1A1A;
+  margin: 0;
+}
+
+.mbl-case--huella .mbl-case__tag { color: #F1F1F1; }
+
+/* Cada línea (etiqueta, estado, rol, duración) se destapa dentro de su propia
+   ventana recortada, como los tags / bloque inferior del panel de desktop. */
+.mbl-case__line {
+  overflow: hidden;
+}
+
+.mbl-case__info .mbl-case__meta {
+  margin: 0;
+}
+
+/* Estado oculto, antes de entrar. */
+.mbl-case__info .mbl-case__title {
+  opacity: 0;
+  transform: translateY(-14px);
+}
+
+.mbl-case__info .mbl-case__line > p {
+  transform: translateY(-100%);
+}
+
+.mbl-case__info .mbl-btn--case,
+.mbl-case__info .mbl-case__close {
+  opacity: 0;
+}
+
+/* Entrada: mismas duraciones y curvas que desktop. */
+@keyframes mbl-case-title-in {
+  from { opacity: 0; transform: translateY(-14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes mbl-case-line-in {
+  from { transform: translateY(-100%); }
+  to   { transform: translateY(0); }
+}
+
+@keyframes mbl-case-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.mbl-case__info--in .mbl-case__title {
+  animation: mbl-case-title-in 0.5s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+.mbl-case__info--in .mbl-case__line > p {
+  animation: mbl-case-line-in 0.5s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+/* Etiquetas: cada una entra escalonada 60ms. */
+.mbl-case__info--in .mbl-case__tags .mbl-case__line:nth-child(2) > p {
+  animation-delay: 0.06s;
+}
+
+.mbl-case__info--in .mbl-case__tags .mbl-case__line:nth-child(3) > p {
+  animation-delay: 0.12s;
+}
+
+.mbl-case__info--in .mbl-case__tags .mbl-case__line:nth-child(4) > p {
+  animation-delay: 0.18s;
+}
+
+.mbl-case__info--in .mbl-case__tags .mbl-case__line:nth-child(5) > p {
+  animation-delay: 0.24s;
+}
+
+/* Bloque estado / rol / duración: cada línea entra escalonada 60ms. */
+.mbl-case__info--in .mbl-case__meta-wrap .mbl-case__line:nth-child(2) > p {
+  animation-delay: 0.06s;
+}
+
+.mbl-case__info--in .mbl-case__meta-wrap .mbl-case__line:nth-child(3) > p {
+  animation-delay: 0.12s;
+}
+
+.mbl-case__info--in .mbl-btn--case {
+  animation: mbl-case-fade-in 0.5s ease both;
+  animation-delay: 0.12s;
+}
+
+.mbl-case__info--in .mbl-case__close {
+  animation: mbl-case-fade-in 0.5s ease both;
+}
+
+/* Cuerpo = divider + contenido visual. Es lo que se destapa con la cortina
+   después del panel de info (queda oculto hasta que se agrega --in). */
+.mbl-case__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  clip-path: inset(0 100% 0 0);
+}
+
+.mbl-case__body--in {
+  animation: mbl-case-wipe 1400ms cubic-bezier(0.33, 1, 0.68, 1) both;
+}
+
+/* Divider between info panel and visual content */
+.mbl-case__divider {
+  width: 100%;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.12);
+  flex-shrink: 0;
+}
+
+.mbl-case--huella .mbl-case__divider {
+  background: rgba(29, 27, 32, 0.12);
+}
+
+/* ---- Visual content area ---- */
+.mbl-case__content {
+  padding: 28px 20px 100px;
+  flex: 1;
+}
+
+/* Nombre del caso repetido al inicio del contenido, en su tipografía original
+   (Satoshi en Beacon, Sansita en Theaveling, Poppins en Huella) y con el mismo
+   color que el panel izquierdo de desktop. */
+.mbl-case__content-name {
+  font-size: clamp(44px, 14vw, 80px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  margin: 0 0 28px;
+  word-break: break-word;
+}
+
+.mbl-case__content-name--beacon {
+  font-family: 'Satoshi', sans-serif;
+  color: #F5F2EE;
+  /* 2026-11-28, a pedido de Ana: acercar la bajada "Sin ops en la oscuridad"
+     al nombre del caso; el aire de abajo pasa de 28px a 18px. */
+  margin-bottom: 18px;
+}
+
+.mbl-case__content-name--theaveling {
+  font-family: 'Sansita', sans-serif;
+  color: #F31006;
+}
+
+.mbl-case__content-name--huella {
+  font-family: 'Poppins', sans-serif;
+  color: #2B8095;
+}
+
+/* Nav bar at bottom of case (PREV / NEXT). Entra con la misma cortina que el
+   contenido (después del panel de info), así que arranca recortada. */
+.mbl-case__nav {
+  position: sticky;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  background: rgba(0, 0, 0, 0.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 10;
+  flex-shrink: 0;
+  clip-path: inset(0 100% 0 0);
+}
+
+.mbl-case__nav--in {
+  animation: mbl-case-wipe 1400ms cubic-bezier(0.33, 1, 0.68, 1) both;
+}
+
+/* La barra inferior de Theaveling no usa el verde oscuro del caso: toma el
+   mismo color que la letra del hero en mobile (#1A1A1A), en la misma
+   proporción translúcida que el resto. */
+.mbl-case--theaveling .mbl-case__nav { background: rgba(26, 26, 26, 0.96); }
+.mbl-case--huella .mbl-case__nav { background: rgba(29, 27, 32, 0.96); }
+
+.mbl-case__nav-btn {
+  flex: 0 0 auto;
+  /* Solo la flecha dentro del círculo; las dos quedan juntas al centro. */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 0;
+  color: #F5F2EE;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  min-height: 56px;
+}
+
+.mbl-case__nav-circle {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: #F5F2EE;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.6);
+}
+
+.mbl-case__nav-btn:active { background: rgba(255, 255, 255, 0.08); }
+
+/* Indicador táctil de las primeras pantallas de Beacon. La mano permanece
+   visible; el punto es el único elemento interactivo.
+   Geometría: en el PNG (2544x1440) el hueco entre el pulgar y el índice está
+   centrado en el 26% del ancho y el 41% del alto, así que con la mano a 84px de
+   ancho (47.5px de alto) ese punto queda a 21.9px del borde izquierdo y 19.6px
+   del borde superior del PNG. */
+.mbl-beacon-decision-cue {
+  /* Ya no ocupa todo el ancho: flota a la derecha para que el párrafo de las
+     primeras pantallas suba y rodee la mano por la izquierda, en vez de quedar
+     debajo. El ancho de 62px coincide con el borde izquierdo real de la mano
+     dentro del PNG (la mano queda a 84px y se sale a la derecha con right:-22px),
+     y el margen izquierdo de 12px es el aire entre el texto y la mano. */
+  position: relative;
+  float: right;
+  width: 62px;
+  height: 62px;
+  margin: 0 0 0 12px;
+}
+
+.mbl-beacon-decision-hand {
+  position: absolute;
+  top: 50%;
+  /* -22px: el contenido tiene 20px de padding a cada lado; esto lo salta y deja
+     el brazo entrando desde el borde mismo de la pantalla (los 2px de más los
+     recorta el overflow-x del caso, así que nunca se ve el corte). */
+  right: -22px;
+  width: 84px;
+  height: auto;
+  /* El -13.6px sube la imagen lo justo para que el hueco entre los dedos quede
+     donde vive la bolita. Este valor y el del trigger se mueven siempre juntos
+     (mismo delta) para que la mano y la bolita no se descuadren entre sí. */
+  transform: translateY(-13.6px);
+  opacity: 0.94;
+  pointer-events: none;
+}
+
+.mbl-beacon-decision-trigger {
+  position: absolute;
+  top: 50%;
+  /* El botón mide 44px con la bolita centrada. El centro del hueco entre los
+     dedos está a 40.1px del borde derecho del contenido, pero ahí la bolita
+     flota sin tocar nada: se corre 5px más a la izquierda para que las yemas de
+     los dedos la toquen (18.1px + 5px + 22px del propio botón).
+     vertical: se baja 7px del centro para que el índice (dedo de abajo, el más
+     largo) sea el que la sostiene y el pulgar solo la toque con la puntita.
+     El delta vertical del transform se mantiene idéntico al de la mano para que
+     el grupo (mano + bolita) baje junto y no se descuadre. */
+  right: 30.5px;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  transform: translateY(calc(-50% - 5px + 6px));
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  z-index: 1;
+}
+
+.mbl-beacon-decision-dot {
+  /* 10px: la bolita tiene que caber justo entre las yemas del índice y el pulgar
+     (antes medía 13px y se salía del hueco). Sigue centrada porque el trigger
+     la centra con flex, así que no hay que mover el `right`.
+     width/height + min/max fijos y `flex: 0 0 auto` evitan que el layout la
+     estire y la deje ovalada. */
+  display: block;
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  width: 10px;
+  min-width: 10px;
+  max-width: 10px;
+  height: 10px;
+  min-height: 10px;
+  max-height: 10px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+  animation: mbl-beacon-dot-pulse 2s ease-in-out infinite;
+}
+
+@keyframes mbl-beacon-dot-pulse {
+  0%, 100% { box-shadow: 0 0 7px rgba(255, 255, 255, 0.55); }
+  50% { box-shadow: 0 0 14px rgba(255, 255, 255, 0.95); }
+}
+
+/* Galería de las primeras pantallas: visual superpuesto que auto-avanza.
+   pointer-events:none permite que cualquier toque llegue al documento y la
+   interacción global la cierre. */
+.mbl-beacon-gallery {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 18px;
+  background: rgba(0, 0, 0, 0.48);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  pointer-events: none;
+}
+
+.mbl-beacon-gallery__frame {
+  position: relative;
+  width: min(92vw, 440px);
+  height: min(76dvh, 680px);
+}
+
+.mbl-beacon-gallery__slide {
+  position: absolute;
+  inset: 0 0 82px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: translateX(28px) scale(0.96);
+  filter: blur(4px);
+  transition: opacity 0.5s ease, transform 0.5s ease, filter 0.5s ease;
+}
+
+.mbl-beacon-gallery__slide.is-active {
+  opacity: 1;
+  transform: translateX(0) scale(1);
+  filter: blur(0);
+}
+
+.mbl-beacon-gallery__slide img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 18px;
+}
+
+.mbl-beacon-gallery__caption {
+  position: absolute;
+  right: 8px;
+  bottom: 0;
+  left: 8px;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.92);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 300;
+  line-height: 1.5;
+  text-align: center;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.75);
+}
+
+/* ---- Text body inside case ---- */
+.mbl-body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 300;
+  font-size: 16px;
+  line-height: 1.75;
+  /* Igual que el texto de cuerpo en desktop (Beacon y Theaveling). */
+  color: rgba(255, 255, 255, 0.5);
+  margin-bottom: 16px;
+}
+
+/* Igual que el cuerpo de Huella en desktop (opaco, no al 75%). */
+.mbl-body--huella { color: #1D1B20; }
+
+.mbl-body .mbl-accent { color: #F5F2EE; font-weight: 500; }
+.mbl-body .mbl-accent-green { color: #B0FF92; }
+.mbl-body .mbl-accent-teal { color: #2ECCA6; }
+
+/* Línea divisoria horizontal dentro del contenido. Se sale del padding lateral
+   de 20px (margen negativo) para ir de borde a borde, igual que en desktop. */
+.mbl-body-divider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.1);
+  margin: 32px -20px;
+}
+
+/* Fila de "Tres opciones" del caso Beacon: texto a la izquierda y los botones
+   con el resaltado animado a la derecha (misma mecánica que en desktop). */
+.mbl-pulse-row {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-top: 24px;
+}
+
+.mbl-pulse-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.mbl-pulse-btn {
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.4);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 300;
+  background: transparent;
+  transition: all 0.3s ease;
+  transform: scale(1);
+}
+
+.mbl-pulse-btn.is-active {
+  border-color: #B0FF92;
+  color: #B0FF92;
+  font-weight: 500;
+  background: rgba(176, 255, 146, 0.08);
+  transform: scale(1.02);
+}
+
+/* Diagrama del flujo de diseño de Beacon. En desktop va en vertical junto al
+   texto; en mobile no cabe completo, así que se muestra en horizontal y cada
+   paso se ilumina y se acerca (zoom) en bucle, uno tras otro. Sin contenedor. */
+.mbl-discovery-track {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 2px;
+  width: 100%;
+  margin-top: 48px;
+  margin-bottom: 48px;
+}
+
+.mbl-discovery-item {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  opacity: 0.35;
+  transform: scale(0.9);
+  transition: opacity 0.6s ease, transform 0.6s ease, filter 0.6s ease;
+  filter: grayscale(0.5);
+}
+
+.mbl-discovery-item.is-active {
+  opacity: 1;
+  transform: scale(1.18);
+  filter: none;
+}
+
+.mbl-discovery-item.is-active > svg {
+  filter: drop-shadow(0 0 6px rgba(245, 247, 247, 0.75));
+}
+
+.mbl-discovery-label {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 300;
+  font-size: 11px;
+  line-height: 1.2;
+  color: rgba(255, 255, 255, 0.6);
+  text-align: center;
+}
+
+.mbl-discovery-label.is-highlight {
+  font-weight: 700;
+  color: #B0FF92;
+}
+
+.mbl-discovery-arrow {
+  flex: 0 0 auto;
+  align-self: center;
+  opacity: 0.5;
+}
+
+/* Tarjetas de color de "El color también tenía una función." (misma animación
+   que desktop). Centradas, con las 4 pantallas apiladas en el mismo sitio. */
+.mbl-color-cards {
+  position: relative;
+  width: 200px;
+  margin: 48px auto;
+}
+
+.mbl-color-cards__spacer {
+  display: block;
+  width: 100%;
+  visibility: hidden;
+}
+
+.mbl-h2 {
+  font-family: 'Satoshi', sans-serif;
+  font-weight: 500;
+  font-size: 22px;
+  line-height: 1.3;
+  /* Igual que los títulos de sección en desktop (#F5F7F7). */
+  color: #F5F7F7;
+  margin-bottom: 12px;
+  margin-top: 40px;
+}
+
+.mbl-h2:first-child { margin-top: 0; }
+
+/* El intro de cada caso va más tenue que el resto de los títulos, igual que
+   en desktop (rgba(255,255,255,0.5) sobre fondo oscuro ≈ 5.2:1 → pasa AA).
+   El tamaño baja un punto porque el intro lleva la flecha al lado; la frase de
+   cierre ("Pensé que alguien ya habría resuelto esto.") reusa estos mismos
+   valores, así que comparte el 20px en vez del 22px base. */
+.mbl-h2--intro { color: rgba(255, 255, 255, 0.5); font-size: 20px; }
+
+/* Intro del caso con su flecha al lado (mismo gesto que desktop: la flecha
+   queda junto al texto y rebota). El texto baja un punto de tamaño para que la
+   flecha tenga sitio al lado sin comerse el ancho de la lectura. Los márgenes
+   verticales los lleva la fila para no duplicarlos con los del h2. */
+.mbl-intro-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 40px;
+  margin-bottom: 12px;
+}
+
+.mbl-intro-row .mbl-h2 {
+  margin: 0;
+  font-size: 20px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.mbl-intro-arrow {
+  flex-shrink: 0;
+  /* Mismos valores que desktop: el rebote (bounceArrow, definido en index.css)
+     anima transform, así que el giro no se ve mientras corre — igual que allá. */
+  transform: rotate(-90deg);
+  margin-top: 8px;
+  animation: bounceArrow 2s ease-in-out infinite;
+}
+
+/* Titular de apertura del caso Beacon ("Sin ops en la oscuridad") con su
+   puntito de luz mint — mismo tratamiento que en desktop (peso 100, glow
+   verde). Va arriba del intro. */
+.mbl-case__tagline {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 100;
+  font-size: clamp(28px, 8.5vw, 38px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: #F5F7F7;
+  margin: 0 0 16px;
+  text-shadow: 0 0 40px rgba(176, 255, 146, 0.15), 0 0 120px rgba(176, 255, 146, 0.08);
+}
+
+.mbl-case__tagline + .mbl-h2 { margin-top: 0; }
+
+.mbl-case__tagline-dot {
+  position: relative;
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #B0FF92;
+  box-shadow: 0 0 6px #B0FF92, 0 0 12px rgba(176, 255, 146, 0.5);
+  vertical-align: top;
+  margin-left: 2px;
+  top: -4px;
+}
+
+.mbl-hairline {
+  width: 70%;
+  height: 2px;
+  background: linear-gradient(to right, rgba(176, 255, 146, 0.3), transparent);
+  margin-bottom: 20px;
+}
+
+.mbl-hairline--thea { background: linear-gradient(to right, rgba(46, 204, 166, 0.3), transparent); }
+.mbl-hairline--huella { background: linear-gradient(to right, rgba(43, 128, 149, 0.3), transparent); }
+
+/* ---- Insight/quote blocks ---- */
+.mbl-insight {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  font-weight: 300;
+  line-height: 1.8;
+  /* Igual que desktop: la frase de insight va en el verde de marca (#B0FF92),
+     no en el gris del cuerpo. */
+  color: #B0FF92;
+  border-left: 2px solid rgba(176, 255, 146, 0.4);
+  padding-left: 14px;
+  margin: 24px 0;
+}
+
+.mbl-insight--thea { border-left-color: rgba(46, 204, 166, 0.4); }
+
+/* ---- Stat grid ---- */
+.mbl-stat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 24px 0;
+}
+
+.mbl-stat-cell {
+  background: rgba(255, 255, 255, 0.04);
+  padding: 18px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mbl-stat-cell__num {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 700;
+  font-size: 26px;
+  color: #B0FF92;
+  line-height: 1;
+}
+
+.mbl-stat-cell__num--thea { color: #2ECCA6; }
+
+.mbl-stat-cell__label {
+  font-weight: 300;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.65);
+  line-height: 1.5;
+}
+
+/* Variante "estilo desktop" del bloque de métricas (Beacon · "El punto ciego
+   del pipeline"): grilla 2×2 abierta, sin recuadros, con una cruz de
+   separadores finos y cada dato centrado (número grande en verde, label en
+   lila y descripción en gris). Medidas reducidas para entrar en mobile. */
+.mbl-stat-grid--desk {
+  gap: 0;
+  background: none;
+  border-radius: 0;
+  overflow: visible;
+  position: relative;
+  margin: 32px 0;
+}
+
+/* Línea vertical central */
+.mbl-stat-grid--desk::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  margin-left: -0.5px;
+  background: linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.15), transparent);
+}
+
+/* Línea horizontal central */
+.mbl-stat-grid--desk::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  margin-top: -0.5px;
+  background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.15), transparent);
+}
+
+.mbl-stat-cell--desk {
+  background: none;
+  padding: 24px 8px;
+  align-items: center;
+  text-align: center;
+  gap: 0;
+}
+
+.mbl-stat-grid--desk .mbl-stat-cell__num {
+  font-size: 28px;
+  margin: 0;
+}
+
+.mbl-stat-cell__label--lila {
+  color: #7B58F8;
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 1.4;
+  margin: 8px 0 0;
+}
+
+.mbl-stat-cell__desc {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 150;
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.5);
+  line-height: 1.7;
+  margin: 4px 0 0;
+}
+
+/* ---- Tag row ---- */
+.mbl-tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 16px 0;
+}
+
+.mbl-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* ---- Image blocks ---- */
+.mbl-img {
+  width: 100%;
+  border-radius: 12px;
+  display: block;
+  margin: 20px 0;
+}
+
+.mbl-img-caption {
+  font-size: 11px;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.4);
+  margin-top: -12px;
+  margin-bottom: 20px;
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+/* ---- Flow steps ---- */
+.mbl-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.mbl-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.mbl-step__num {
+  font-weight: 700;
+  font-size: 13px;
+  color: #B0FF92;
+  flex-shrink: 0;
+  min-width: 24px;
+  line-height: 1.75;
+}
+
+.mbl-step__num--thea { color: #2ECCA6; }
+
+.mbl-step__text {
+  font-weight: 300;
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.8);
+  line-height: 1.65;
+}
+
+/* ---- Quote ---- */
+.mbl-quote {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  padding: 18px;
+  margin: 16px 0;
+}
+
+.mbl-quote__text {
+  font-weight: 300;
+  font-size: 15px;
+  line-height: 1.75;
+  color: rgba(255, 255, 255, 0.85);
+  font-style: italic;
+  margin-bottom: 10px;
+}
+
+.mbl-quote__attr {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mbl-quote__avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.mbl-quote__name {
+  font-size: 12px;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+/* ---- Carrusel de citas de Beacon ---- */
+/* Misma dinámica que desktop: comillas gigantes dibujadas solo con contorno
+   verde, las tres citas del grupo apiladas y los dots que avanzan solos. */
+.mbl-quote-mark {
+  display: block;
+  font-family: 'Didact Gothic', sans-serif;
+  font-weight: 700;
+  font-size: 110px;
+  line-height: 0.5;
+  color: transparent;
+  -webkit-text-stroke: 0.1px #B0FF92;
+  /* Las comillas son decorativas: la de cierre es un bloque de ancho completo
+     con margin-top negativo que se superpone a la fila de flechas ← → y, al
+     ir después en el DOM, se pintaba encima y se comía los toques. */
+  pointer-events: none;
+}
+
+.mbl-quote-mark--open {
+  /* Flotada: queda como primer carácter de la primera línea de la primera
+     cita, y el texto de la cita la envuelve desde arriba. */
+  float: left;
+  margin: -6px 4px 0 0;
+}
+
+.mbl-quote-mark--close {
+  text-align: right;
+  padding-right: 8px;
+  /* Subida para que quede cerca del último texto de citas. Compensa la
+     altura de la fila de flechas (26px). */
+  margin-top: -50px;
+}
+
+/* Bloque de citas de Beacon móvil. El aire de arriba/abajo vive acá: al ser
+   un contenedor flex, los márgenes internos no colapsan con el resto de
+   .mbl-case__content (que es un bloque normal) y el espacio de abajo no se
+   pierde. */
+.mbl-quotes-block {
+  display: flex;
+  flex-direction: column;
+  padding-top: 72px;
+  /* 2026-11-30, a pedido de Ana: el CTA ("Contexto de investigación") que va
+     justo debajo quedaba muy abajo; se recorta el aire de abajo del bloque
+     56 -> 40 para subirlo un poco. */
+  padding-bottom: 40px;
+}
+
+.mbl-quote-carousel {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.mbl-quote-carousel__text {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 150;
+  font-size: 15px;
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.95);
+  margin: 0;
+}
+
+.mbl-quote-carousel__dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #B0FF92;
+  box-shadow: 0 0 6px #B0FF92;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+
+.mbl-quote-carousel__attr {
+  display: block;
+  margin-top: 10px;
+  font-size: 12px;
+  font-weight: 150;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+/* Flechas ← → para pasar de grupo en el carrusel de citas (Beacon móvil).
+   Reemplazan a los dots: el usuario decide cuándo avanzar. */
+.mbl-quote-nav {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 18px;
+  margin-top: 20px;
+}
+
+.mbl-quote-nav__arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #B0FF92;
+  cursor: pointer;
+  line-height: 0;
+  transition: opacity 0.2s ease, transform 0.15s ease;
+}
+
+.mbl-quote-nav__arrow:active {
+  transform: scale(0.9);
+}
+
+.mbl-quote-nav__arrow:disabled {
+  opacity: 0.25;
+  cursor: default;
+}
+
+/* ---- Tool grid ---- */
+.mbl-tool-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.mbl-tool-cell {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  padding: 14px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+}
+
+.mbl-tool-cell__label {
+  font-size: 11px;
+  font-weight: 400;
+  color: #B0FF92;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.mbl-tool-cell__label--thea { color: #2ECCA6; }
+
+.mbl-tool-cell__icons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.mbl-tool-cell__tool {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.mbl-tool-cell__icon {
+  height: 28px;
+  width: auto;
+  max-width: 36px;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+  opacity: 0.9;
+}
+
+.mbl-tool-cell__tool-name {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 300;
+  font-size: 11px;
+  color: rgba(245, 247, 247, 0.85);
+  white-space: nowrap;
+}
+
+.mbl-tool-cell__icon-name {
+  font-size: 10px;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.7);
+  line-height: 1.3;
+  text-align: center;
+}
+
+/* ---- Learning cards ---- */
+.mbl-learn-card {
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 14px;
+  padding: 20px;
+  margin-bottom: 16px;
+  position: relative;
+  padding-top: 28px;
+}
+
+.mbl-learn-card__num {
+  position: absolute;
+  top: -14px;
+  left: 16px;
+  font-weight: 700;
+  font-size: 26px;
+  color: #B0FF92;
+  line-height: 1;
+  text-shadow: 0 0 12px rgba(176, 255, 146, 0.45), 0 0 28px rgba(176, 255, 146, 0.2);
+}
+
+.mbl-learn-card__num--thea {
+  color: #2ECCA6;
+  text-shadow: 0 0 12px rgba(46, 204, 166, 0.45), 0 0 28px rgba(46, 204, 166, 0.2);
+}
+
+.mbl-learn-card__title {
+  font-weight: 500;
+  font-size: 16px;
+  color: #F5F7F7;
+  line-height: 1.4;
+  margin-bottom: 10px;
+}
+
+.mbl-learn-card__body {
+  font-weight: 300;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.65);
+  line-height: 1.7;
+}
+
+/* ---- Carrusel de benchmark de Beacon -------------------------------------
+   Réplica en móvil del carrusel de desktop: 5 slides (Partnerstack, Crossbeam,
+   Impartner, mockup y video demo) con su bloque de info debajo. Los slides van
+   apilados en absoluto dentro del stage y se cruzan con opacidad; el bloque de
+   info se desliza/apaga en cada transición, igual que allá. */
+.mbl-brand {
+  margin-top: 32px;
+}
+
+.mbl-brand__dots {
+  display: flex;
+  gap: 8px;
+  padding-left: 2px;
+}
+
+.mbl-brand__dot {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.3);
+  cursor: pointer;
+  transition: width 0.3s ease, background 0.3s ease;
+}
+
+.mbl-brand__dot.is-active {
+  width: 28px;
+  background: #B0FF92;
+}
+
+.mbl-brand__stage {
+  position: relative;
+  width: 100%;
+  /* 16/10 en vez de 4/3: las capturas del benchmark son ~1.57–1.76 de ancho/alto
+     y en 4/3 sobraba una franja vacía arriba y abajo que alejaba el texto. */
+  aspect-ratio: 16 / 10;
+  margin-top: 16px;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.mbl-brand__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  /* 4px: las capturas no traen relleno abajo, así que el inset era el que
+     dejaba el texto "lejos". Se baja al mínimo para acercarlo al pie. */
+  padding: 4px;
+  transition: filter 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+              transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+              opacity 0.4s ease;
+}
+
+.mbl-brand__slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  transition: opacity 0.4s ease;
+}
+
+.mbl-brand__video-frame {
+  width: 100%;
+  /* Tope al alto del stage: antes el video sobresalía y el overflow:hidden
+     del stage lo recortaba por abajo. */
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 0 40px rgba(176, 255, 146, 0.15);
+}
+
+.mbl-brand__video-bar {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-shrink: 0;
+  background: #1E2433;
+  padding: 8px 12px;
+}
+
+.mbl-brand__video-bar span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.mbl-brand__video-frame video {
+  width: 100%;
+  /* min-height:0 + contain: el video se achica al alto disponible y se ve
+     entero, sin que el stage lo recorte. */
+  min-height: 0;
+  object-fit: contain;
+  display: block;
+}
+
+/* Sin caja: los textos van como pie de cada imagen/video, pegados al stage y
+   en texto normal + ícono (se quitó el contenedor con borde/fondo/blur). */
+.mbl-brand__info {
+  /* Solape hacia arriba (como el -130px de escritorio) para que el pie de las
+     3 primeras capturas quede pegado a la imagen y no flotando debajo. */
+  margin-top: -6px;
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+              opacity 0.4s ease;
+}
+
+.mbl-brand__row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 3px 0;
+}
+
+.mbl-brand__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.07);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 14px;
+  line-height: 1;
+}
+
+.mbl-brand__row-text {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.88);
+  margin: 0;
+}
+
+.mbl-brand__note {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 400;
+  font-size: 13px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.72);
+  margin: 0;
+  text-align: center;
+}
+
+.mbl-brand__note .mbl-accent-green { color: #B0FF92; }
+
+/* ---- Mini navigation cards (closing CTA) ---- */
+.mbl-mini-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-top: 40px;
+  max-width: 280px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.mbl-mini-card {
+  border-radius: 16px;
+  overflow: hidden;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+  background: #F5F2EE;
+}
+
+.mbl-mini-card:active { transform: scale(0.98); }
+
+.mbl-mini-card__img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  display: block;
+}
+
+.mbl-mini-card__img--huella {
+  object-position: top;
+}
+
+.mbl-mini-card__body--huella {
+  padding: 12px 16px;
+}
+
+.mbl-mini-card__body {
+  padding: 16px;
+  background: #F5F2EE;
+}
+
+.mbl-mini-card__tags {
+  font-size: 11px;
+  font-weight: 500;
+  color: rgba(26, 26, 26, 0.55);
+  margin-bottom: 4px;
+}
+
+.mbl-mini-card__name {
+  font-weight: 700;
+  font-size: 20px;
+  color: #1A1A1A;
+  margin-bottom: 8px;
+}
+
+.mbl-mini-card__name--huella {
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+.mbl-mini-card__cta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(26, 26, 26, 0.7);
+}
+
+/* ---- Sobre mí ---- */
+.mbl-about {
+  background: #0A0A0A;
+  color: #F5F2EE;
+}
+
+/* Página aparte: no está en el scroll del home, se abre desde el menú y entra
+   deslizándose desde abajo (como una pantalla nueva). */
+.mbl-about--page {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  /* El top deja libre la nav fija (nombre + hamburguesa). */
+  padding: 84px 20px 48px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  animation: mbl-page-up 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes mbl-page-up {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+/* ---- Página de Proyectos (pantalla aparte) ---- */
+/* Se abre desde el menú y es igual a la pantalla del home pero sin la intro:
+   fondo claro (igual que la sección de proyectos del home) y entra deslizándose
+   desde abajo con la misma animación que "Sobre mí". */
+.mbl-projects--page {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: #F5F2EE;
+  color: #1A1A1A;
+  /* El top deja libre la nav fija (nombre + hamburguesa). */
+  padding: 84px 20px 48px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  animation: mbl-page-up 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mbl-about__ticker {
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: 300;
+  font-size: 22px;
+  line-height: 1;
+  color: #F5F2EE;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  padding: 18px 0;
+  border-bottom: 1px solid rgba(245, 242, 238, 0.1);
+}
+
+.mbl-about__ticker span {
+  display: inline-block;
+  padding-right: 16px;
+  animation: mbl-ticker 20s linear infinite;
+}
+
+@keyframes mbl-ticker {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.mbl-about__photo {
+  /* Retrato chico, no hero. La foto es vertical (2689x4096): a ancho completo
+     se leía como un primer plano gigante. Se limita a ~60% del ancho, alineada
+     a la izquierda (coincide con la tirilla) y con marco brutalista
+     (borde 1px + sombra offset), igual que la barra del footer. */
+  width: 60%;
+  height: auto;
+  display: block;
+  border: 1px solid #F5F2EE;
+  box-shadow: 2px 2px 0 #F5F2EE;
+  margin: 6px 0 24px;
+}
+
+.mbl-about__bio {
+  padding: 32px 20px;
+}
+
+/* Collage de fotos/videos de "Sobre mí". Se dibuja sobre un lienzo fijo de
+   820x600 (igual que desktop) y se escala por transform para entrar a lo
+   ancho de la pantalla. Sale del padding de 20px para usar todo el ancho. */
+.mbl-collage {
+  position: relative;
+  width: calc(100% + 40px);
+  margin: 8px -20px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Sin recorte: igual que desktop. Con `overflow: hidden` el video de abajo
+     a la izquierda (y su esquina inferior izquierda, por la rotación) quedaba
+     cortado por el borde del lienzo. El desborde cae dentro del margin de
+     32px, no sobre el texto siguiente; el scroll-x lo contiene la página. */
+  overflow: visible;
+}
+
+.mbl-collage__canvas {
+  position: relative;
+  width: 820px;
+  height: 600px;
+  flex-shrink: 0;
+}
+
+.mbl-about__title {
+  font-weight: 500;
+  font-size: 24px;
+  line-height: 1.3;
+  color: #F5F2EE;
+  margin-bottom: 20px;
+}
+
+.mbl-about__p {
+  font-weight: 300;
+  font-size: 15px;
+  line-height: 1.75;
+  color: rgba(245, 242, 238, 0.7);
+  margin-bottom: 16px;
+}
+
+.mbl-about__p strong {
+  color: #F5F2EE;
+  font-weight: 500;
+}
+
+.mbl-about__extra {
+  padding: 0 20px 40px;
+}
+
+.mbl-about__extra-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.mbl-about__extra-item {
+  font-weight: 300;
+  font-size: 15px;
+  line-height: 1.65;
+  color: rgba(245, 242, 238, 0.7);
+}
+
+/* ---- Conectemos ---- */
+.mbl-contact {
+  background: #000;
+  padding: 48px 20px 40px;
+  color: #F5F2EE;
+  position: relative;
+  /* visible para que la barra brutalista sobresalga por encima del video */
+  overflow: visible;
+}
+
+/* Cuando Conectemos cierra la página "Sobre mí" (.mbl-about--page, padding
+   48px 20px): los márgenes negativos lo sacan de ese padding para que se vea
+   full-bleed, tal cual se ve en el home. El top positivo evita que la barra
+   (que sube 64px con su margen) se monte sobre el texto anterior. */
+.mbl-contact--flush {
+  margin: 24px -20px -48px;
+}
+
+.mbl-contact__video-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Igual que desktop: el video a color pleno (antes estaba en 0.4 y lo apagaba) */
+  opacity: 1;
+  z-index: 0;
+}
+
+.mbl-contact__overlay {
+  position: absolute;
+  inset: 0;
+  /* Mismo overlay suave que desktop */
+  background: rgba(10, 10, 10, 0.35);
+  z-index: 1;
+}
+
+.mbl-contact__inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Barra brutalista "> Conectemos/" (misma que desktop, en tamaño mobile) */
+.mbl-contact__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  background: #F5F2EE;
+  border: 1px solid #1A1A1A;
+  box-shadow: 2px 2px 0 #1A1A1A;
+  /* Sobresale por encima del video (margen superior negativo) y se ensancha
+     hacia los lados saliéndose del padding de la sección. */
+  margin: -64px -12px 24px;
+  position: relative;
+  z-index: 3;
+}
+
+.mbl-contact__bar-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.1;
+  color: #1A1A1A;
+  white-space: nowrap;
+}
+
+.mbl-contact__bar-meta {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 400;
+  font-size: 9px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: rgba(26, 26, 26, 0.7);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.mbl-contact__bar-star {
+  font-size: 12px;
+  color: rgba(26, 26, 26, 0.85);
+  margin-right: 3px;
+  vertical-align: -1px;
+  display: inline-block;
+}
+
+.mbl-contact__eyebrow {
+  font-size: 12px;
+  font-weight: 400;
+  color: rgba(245, 242, 238, 0.7);
+  margin-bottom: 10px;
+}
+
+.mbl-contact__email-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 40px;
+}
+
+.mbl-contact__email {
+  font-size: clamp(22px, 7vw, 36px);
+  font-weight: 500;
+  color: #F5F2EE;
+  word-break: break-all;
+  text-decoration: none;
+  line-height: 1.25;
+  min-width: 0;
+}
+
+.mbl-contact__copy-icon {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  color: #F5F2EE;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mbl-contact__copy-icon:active { opacity: 0.6; }
+
+.mbl-contact__footer {
+  border-top: 1px solid rgba(245, 242, 238, 0.2);
+  padding-top: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.mbl-contact__links {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mbl-contact__link {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #F5F2EE;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mbl-contact__copy {
+  font-size: 11px;
+  font-weight: 300;
+  color: rgba(245, 242, 238, 0.5);
+  text-align: right;
+  line-height: 1.6;
+}
+
+/* ---- Utility ---- */
+.mbl-accent-green { color: #B0FF92; }
+.mbl-accent-teal  { color: #2ECCA6; }
+.mbl-accent-orange { color: #FF6B35; }
+.mbl-accent-huella { color: #2B8095; }
+
+.mbl-mt-sm { margin-top: 16px; }
+.mbl-mt-md { margin-top: 32px; }
+.mbl-mt-lg { margin-top: 56px; }
+
+.mbl-separator {
+  width: 100%;
+  height: 1px;
+  background: rgba(245, 242, 238, 0.1);
+  margin: 32px 0;
+}
+
+/* ---- Animations ---- */
+@keyframes mbl-fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.mbl-fade-up {
+  animation: mbl-fade-up 0.5s ease both;
+}
+
+/* ---- Huella case specific ---- */
+.mbl-huella-section-label {
+  font-weight: 500;
+  font-size: 20px;
+  color: #8E8E93;
+  line-height: 1.4;
+  margin-top: 32px;
+  margin-bottom: 12px;
+}
+
+.mbl-huella-body {
+  font-weight: 300;
+  font-size: 16px;
+  line-height: 1.7;
+  color: #1D1B20;
+  margin-bottom: 16px;
+}
+
+.mbl-huella-accent {
+  font-weight: 500;
+  color: #2B8095;
+}
+
+/* Bajada de apertura de la Bitácora Huella ("Retrospectiva del proceso…"):
+   mismo color que el cuerpo (#1D1B20), pero en negrita para que resalte. */
+.mbl-huella-sub {
+  font-weight: 500;
+}
+
+/* Color swatches (Theaveling) */
+.mbl-color-swatch {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.mbl-color-swatch__box {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.mbl-color-swatch__info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.mbl-color-swatch__name {
+  font-size: 14px;
+  font-weight: 500;
+  color: #F5F7F7;
+}
+
+.mbl-color-swatch__hex {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* Diagram (Beacon vendor flow) */
+/* Diagrama del pipeline de Beacon. Misma estética que desktop (contenedor con
+   borde + fondo translúcido, íconos Lucide y flechas SVG) pero con las medidas
+   reducidas para entrar en el ancho de un teléfono. Con width:'fit-content' +
+   margin auto queda centrado; si en una pantalla muy angosta no entra, el
+   recuadro scrollea en horizontal. */
+.mbl-diagram {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 40px auto;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  overflow-x: auto;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.mbl-diagram::-webkit-scrollbar { display: none; }
+
+.mbl-diagram__node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.mbl-diagram__node-label {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.5);
+  white-space: nowrap;
+}

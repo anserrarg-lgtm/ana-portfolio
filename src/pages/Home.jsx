@@ -322,7 +322,7 @@ function TypingText({ text, speed = 50 }) {
   )
 }
 
-function SentidoAnimation() {
+export function SentidoAnimation() {
   const [phase, setPhase] = React.useState(3)
   const [frame, setFrame] = React.useState(0)
 
@@ -514,7 +514,7 @@ function DisintegrationEffect({ active, onComplete }) {
   )
 }
 
-const SequentialTyping = React.forwardRef(({ onComplete, keepCursorVisible, hideCursor }, ref) => {
+const SequentialTyping = React.forwardRef(({ onComplete, keepCursorVisible, hideCursor, skip }, ref) => {
   const lines = [
     '¿Por qué el usuario hace esto?',
     '¿Por qué la empresa necesita esto?',
@@ -547,6 +547,15 @@ const SequentialTyping = React.forwardRef(({ onComplete, keepCursorVisible, hide
   const [done, setDone] = React.useState(false)
 
   React.useEffect(() => {
+    // Si la persona scrollea antes de que termine el tipeo (ver notesSkip en
+    // Home), se muestran todas las líneas de una y se marca como completo,
+    // para poder avanzar sin que el panel secuestre el scroll.
+    if (skip) {
+      setVisibleLines([...lines])
+      setDone(true)
+      if (onComplete) onComplete()
+      return
+    }
     if (currentLine >= lines.length) {
       setDone(true)
       if (onComplete) onComplete()
@@ -576,7 +585,7 @@ const SequentialTyping = React.forwardRef(({ onComplete, keepCursorVisible, hide
       }, 80)
       return () => clearTimeout(timeout)
     }
-  }, [currentLine, currentChar])
+  }, [currentLine, currentChar, skip])
 
 
   return (
@@ -606,7 +615,7 @@ const SequentialTyping = React.forwardRef(({ onComplete, keepCursorVisible, hide
   )
 })
 
-function CarouselDots({ count, activeIndex, onChange, duration = 14000, color = '#2ECCA6', active = true }) {
+export function CarouselDots({ count, activeIndex, onChange, duration = 14000, color = '#2ECCA6', active = true }) {
   const [autoPlay, setAutoPlay] = React.useState(true)
 
   // 2026-10-20, a pedido de Ana: el auto-avance arrancaba apenas se abría
@@ -1052,7 +1061,7 @@ function TheaColorGrid() {
             * "Userflow" (palabra corta como "Moodbar"): ícono 16px de
             * siempre, padding/centrado por default, mismo width/
             * hoverWidth que esos dos. */}
-          <VerProductoBtn texto="Moodbar" icon={arenaIcon} href="https://www.are.na/share/gNDXevY" width="140px" hoverWidth="160px" />
+          <VerProductoBtn texto="Moodbar" icon={arenaIcon} href="https://www.are.na/share/gNDXevY" width="140px" hoverWidth="160px" dark />
         </div>
         {/* 2026-10-15, a pedido de Ana ("el botón ya está bien ahí, ahora
           * baja ese bloque de texto"): marginTop propio para bajar SOLO
@@ -1560,8 +1569,17 @@ function TheaDesignSystemEmbed() {
   )
 }
 
-function VerProductoBtn({ texto = 'Ver producto', icon, href, onClick, width = '130px', hoverWidth = '145px', iconSize = '16px', contentJustify = 'center', containerJustify = 'flex-end' }) {
+function VerProductoBtn({ texto = 'Ver producto', icon, href, onClick, width = '130px', hoverWidth = '145px', iconSize = '16px', contentJustify = 'center', containerJustify = 'flex-end', dark = false }) {
   const [hovered, setHovered] = React.useState(false)
+  // 2026-11-28, a pedido de Ana: este botón se reusa tanto sobre fondos
+  // claros (cards del home, contenido de Huella, panel blanco del case) como
+  // sobre fondos oscuros (el contenido de los cases de Beacon y Theaveling).
+  // Sobre claro va relleno #F5F2EE con tinta #1A1A1A (como siempre); sobre
+  // oscuro usa el MISMO tratamiento que los botones del menú hamburguesa:
+  // relleno transparente, contorno blanco (#F5F2EE) y texto/círculo claros.
+  const edge = dark ? '#F5F2EE' : '#1A1A1A'
+  const fill = dark ? 'transparent' : '#F5F2EE'
+  const ink = dark ? '#F5F2EE' : '#1A1A1A'
   // 2026-10-19, a pedido de Ana: el botón "Ver case" (navegación interna
   // dentro del portfolio, no un link externo) necesita un onClick propio,
   // así que ahora el botón acepta `onClick` además de `href` -- si vienen
@@ -1593,11 +1611,11 @@ function VerProductoBtn({ texto = 'Ver producto', icon, href, onClick, width = '
         display: 'inline-flex',
         alignItems: 'center',
         padding: '10px 12px',
-        boxShadow: 'inset 0 0 0 1px #1A1A1A, 2px 2px 0px #1A1A1A',
+        boxShadow: `inset 0 0 0 1px ${edge}, 2px 2px 0px ${edge}`,
         width: hovered ? hoverWidth : width,
         overflow: 'hidden',
         transition: 'width 0.4s cubic-bezier(0.4, 0, 0.2, 1)',
-        background: '#F5F2EE',
+        background: fill,
         justifyContent: contentJustify
       }}>
         {/* 2026-10-13, a pedido de Ana ("pon bien el icono, mas grande y
@@ -1609,21 +1627,32 @@ function VerProductoBtn({ texto = 'Ver producto', icon, href, onClick, width = '
           * pasa unos distintos (ícono más grande + contenido pegado a la
           * izquierda en vez de centrado). */}
         {icon && (
-          <img src={icon} alt="" style={{width:iconSize, height:iconSize, borderRadius:'4px', marginRight:'8px', flexShrink:0}}/>
+          // 2026-11-28, a pedido de Ana ("centra bien el texto en los botones,
+          // algunos quedaron corridos a la derecha"): el ícono se centraba
+          // junto con el texto, así que el bloque "ícono + texto" quedaba
+          // centrado y el texto, al ir después del ícono, se veía desplazado
+          // hacia la derecha. Con marginLeft negativo igual a su propia huella
+          // (ícono + su margen), el ícono deja de contar para el centrado: el
+          // grupo pesa solo el texto, que queda centrado de verdad, y el ícono
+          // cuelga a la izquierda.
+          <img src={icon} alt="" style={{width:iconSize, height:iconSize, borderRadius:'4px', marginRight:'8px', marginLeft:`calc(${iconSize} * -1 - 8px)`, flexShrink:0}}/>
         )}
         <span style={{
           fontFamily: "'Plus Jakarta Sans', sans-serif",
           fontSize: '13px',
           fontWeight: 400,
-          color: '#1A1A1A',
+          color: ink,
           whiteSpace: 'nowrap',
           flex: 'none'
         }}>
           {texto}
         </span>
         {hovered && (
-          <svg style={{flexShrink:0, marginLeft:'8px'}} width="12" height="12" viewBox="0 0 14 14" fill="none">
-            <path d="M2 7H12M12 7L8 3M12 7L8 11" stroke="#1A1A1A" strokeWidth="1.5" strokeLinecap="round"/>
+          // Misma lógica que el ícono: la flecha ocupa 12px + 8px de margen;
+          // con marginRight negativo igual a esa huella, el texto sigue
+          // centrado también cuando aparece la flecha.
+          <svg style={{flexShrink:0, marginLeft:'8px', marginRight:'-20px'}} width="12" height="12" viewBox="0 0 14 14" fill="none">
+            <path d="M2 7H12M12 7L8 3M12 7L8 11" stroke={ink} strokeWidth="1.5" strokeLinecap="round"/>
           </svg>
         )}
       </div>
@@ -1631,8 +1660,8 @@ function VerProductoBtn({ texto = 'Ver producto', icon, href, onClick, width = '
         <div style={{
           width: '36px',
           height: '36px',
-          boxShadow: 'inset 0 0 0 1px #1A1A1A',
-          background: '#F5F2EE',
+          boxShadow: `inset 0 0 0 1px ${edge}`,
+          background: fill,
           borderRadius: '50%',
           display: 'flex',
           alignItems: 'center',
@@ -1641,7 +1670,7 @@ function VerProductoBtn({ texto = 'Ver producto', icon, href, onClick, width = '
           flexShrink: 0
         }}>
           <svg width="12" height="12" viewBox="0 0 14 14" fill="none">
-            <path d="M2 7H12M12 7L8 3M12 7L8 11" stroke="#1A1A1A" strokeWidth="1.5" strokeLinecap="round"/>
+            <path d="M2 7H12M12 7L8 3M12 7L8 11" stroke={ink} strokeWidth="1.5" strokeLinecap="round"/>
           </svg>
         </div>
       )}
@@ -2908,7 +2937,7 @@ function ProjectTransition({ color, onClose, projectName, projectColor, onViewBe
                   <p style={{fontFamily:"'Plus Jakarta Sans', sans-serif", fontWeight:150, fontSize:'18px', color:'rgba(255,255,255,0.5)', lineHeight:1.7, marginTop:'40px', width:'80%', textAlign:'left', alignSelf:'flex-start'}}>
                     En ecosistemas de venta por canal B2B, una vez que una oportunidad pasa al partner, el CAM pierde visibilidad sobre su estado real.
                   </p>
-                  <p style={{fontFamily:"'Plus Jakarta Sans', sans-serif", fontWeight:150, fontSize:'18px', color:'rgba(255,255,255,0.5)', lineHeight:1.7, marginTop:'24px', width:'80%'}}>
+                  <p style={{fontFamily:"'Plus Jakarta Sans', sans-serif", fontWeight:150, fontSize:'18px', color:'#B0FF92', lineHeight:1.7, marginTop:'24px', width:'80%'}}>
                     No sabe si la oportunidad sigue activa, si está bloqueada o si ya se cerró.
                   </p>
                   <p style={{fontFamily:"'Plus Jakarta Sans', sans-serif", fontWeight:150, fontSize:'18px', color:'rgba(255,255,255,0.5)', lineHeight:1.7, marginTop:'24px', width:'80%', textAlign:'left', alignSelf:'flex-start'}}>
@@ -2947,7 +2976,6 @@ function ProjectTransition({ color, onClose, projectName, projectColor, onViewBe
                 <p style={{fontFamily:"'Plus Jakarta Sans', sans-serif", fontVariationSettings: "'wght' 150", fontWeight:150, fontSize:'18px', color:'#B0FF92', marginTop:'4px', width:'80%', lineHeight:1.8, textAlign:'left', paddingLeft:'8px'}}>
                   Los usuarios no querían más seguimiento, querían recuperar la visibilidad.
                 </p>
-                <InsightTypingText ref={insightRef} active={insightStarted} />
                 <div style={{
                   display:'flex',
                   justifyContent:'center',
@@ -2987,9 +3015,9 @@ function ProjectTransition({ color, onClose, projectName, projectColor, onViewBe
                   </div>
                   <span style={{fontFamily:"'Didact Gothic', sans-serif", fontSize:'200px', fontWeight:700, color:'transparent', WebkitTextStroke:'0.1px #B0FF92', lineHeight:0.5, display:'block', textAlign:'right', marginTop:'-10px', paddingRight:'40px'}}>❞</span>
                   <div style={{marginTop:'40px', width:'80%', display:'flex'}}>
-                    <VerProductoBtn texto="Contexto de investigación" icon={notionIcon} href="https://app.notion.com/p/M-todos-de-investigaci-n-Beacon-3ecf6a9b190480ebbecac014f5587491?source=copy_link" width="230px" hoverWidth="250px" />
+                    <VerProductoBtn texto="Contexto de investigación" icon={notionIcon} href="https://app.notion.com/p/M-todos-de-investigaci-n-Beacon-3ecf6a9b190480ebbecac014f5587491?source=copy_link" width="230px" hoverWidth="250px" dark />
                   </div>
-                  <p style={{fontFamily:"'Satoshi', sans-serif", fontWeight:500, fontSize:'32px', color:'rgba(255,255,255,0.5)', marginTop:'120px'}}>
+                  <p style={{fontFamily:"'Satoshi', sans-serif", fontWeight:500, fontSize:'32px', color:'rgba(255,255,255,0.5)', marginTop:'80px'}}>
                     {'Eso fue lo primero que quedó claro.'}
                     <span ref={checkRef} style={{opacity: checkVisible ? 1 : 0, transition:'opacity 0.5s ease'}}>
                       <svg width="100" height="100" viewBox="0 0 24 24" fill="none" stroke="#B0FF92" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" style={{display:'inline-block', marginLeft:'8px', verticalAlign:'middle'}}>
@@ -3000,7 +3028,7 @@ function ProjectTransition({ color, onClose, projectName, projectColor, onViewBe
                   <p style={{fontFamily:"'Plus Jakarta Sans', sans-serif", fontWeight:150, fontSize:'18px', color:'rgba(255,255,255,0.5)', marginTop:'8px'}}>
                     Lo siguiente era comprobar si el mercado ya había resuelto ese problema.
                   </p>
-                  <p style={{fontFamily:"'Satoshi', sans-serif", fontWeight:500, fontSize:'30px', color:'#F5F7F7', marginTop:'160px'}}>
+                  <p style={{fontFamily:"'Satoshi', sans-serif", fontWeight:500, fontSize:'30px', color:'#F5F7F7', marginTop:'96px'}}>
                     Lo que empezó a repetirse.
                   </p>
                   <div data-hairline='true' style={{width:'calc(70% + 5.6px)', height:'2px', marginLeft:'-8px', background:'linear-gradient(to right, rgba(176,255,146,0.3), transparent)', marginTop:'16px'}}/>
@@ -3175,7 +3203,7 @@ function ProjectTransition({ color, onClose, projectName, projectColor, onViewBe
                       de arriba), debajo del bloque del video/carrusel. Mismo
                       componente y patrón que el de Theaveling. */}
                   <div style={{marginTop:'40px', width:'80%', paddingLeft:'8px', display:'flex'}}>
-                    <VerProductoBtn texto="Análisis competitivo" icon={notionIcon} href="https://app.notion.com/p/An-lisis-competitivo-3edf6a9b190480918c4ac1b75e33ce8f?source=copy_link" width="200px" hoverWidth="220px" />
+                    <VerProductoBtn texto="Análisis competitivo" icon={notionIcon} href="https://app.notion.com/p/An-lisis-competitivo-3edf6a9b190480918c4ac1b75e33ce8f?source=copy_link" width="200px" hoverWidth="220px" dark />
                   </div>
                   <p ref={sec03Ref} style={{fontFamily:"'Plus Jakarta Sans', sans-serif", fontWeight:300, fontSize:'32px', color:'rgba(255,255,255,0.5)', marginTop:'120px', lineHeight:1.2}}>
                     Antes de diseñar, validé la oportunidad utilizando un framework de Discovery para asegurarme de que el producto respondía a un problema real.
@@ -3449,6 +3477,9 @@ function ProjectTransition({ color, onClose, projectName, projectColor, onViewBe
                     Flujo de trabajo con IA
                   </p>
                   <div data-hairline='true' style={{width:'calc(70% + 5.6px)', height:'2px', marginLeft:'-8px', background:'linear-gradient(to right, rgba(176,255,146,0.3), transparent)', marginTop:'12px'}}/>
+                  <p style={{fontFamily:"'Plus Jakarta Sans', sans-serif", fontWeight:150, fontSize:'18px', color:'rgba(255,255,255,0.5)', lineHeight:1.8, marginTop:'24px', width:'80%'}}>
+                    Integré herramientas de IA en todo el proceso, desde la investigación hasta el desarrollo, para acelerar la ejecución, optimizar decisiones e iterar con mayor autonomía.<br/><span style={{color:'#B0FF92'}}>Menos tiempo entre la idea y la solución, más capacidad para construir y entregar.</span>
+                  </p>
                   <div style={{display:'grid', gridTemplateColumns:'1fr 1fr 1fr', gap:'0', background:'rgba(255,255,255,0.05)', backdropFilter:'blur(10px)', boxShadow:'0 8px 32px rgba(0,0,0,0.3)', borderRadius:'12px', overflow:'hidden', marginTop:'40px', width:'90%', position:'relative', marginLeft:'20px'}}>
                     <div style={{position:'absolute', top:0, bottom:0, left:'33.3%', width:'1px', background:'linear-gradient(to bottom, transparent, rgba(255,255,255,0.15), transparent)'}}/>
                     <div style={{position:'absolute', top:0, bottom:0, left:'66.6%', width:'1px', background:'linear-gradient(to bottom, transparent, rgba(255,255,255,0.15), transparent)'}}/>
@@ -3528,16 +3559,16 @@ function ProjectTransition({ color, onClose, projectName, projectColor, onViewBe
                   <p style={{fontFamily:"'Plus Jakarta Sans', sans-serif", fontWeight:150, fontSize:'18px', color:'rgba(255,255,255,0.5)', lineHeight:1.5, marginTop:'40px', width:'85%'}}>
                     Beacon no busca vender más.<br/><span style={{color:'#B0FF92'}}>Busca devolver el tiempo y la visibilidad que permiten vender mejor.</span>
                   </p>
-                  <p ref={sec08Ref} style={{fontFamily:"'Plus Jakarta Sans', sans-serif", fontWeight:300, fontSize:'32px', color:'rgba(255,255,255,0.5)', marginTop:'120px', lineHeight:1.2}}>
+                  <p ref={sec08Ref} style={{fontFamily:"'Plus Jakarta Sans', sans-serif", fontWeight:300, fontSize:'32px', color:'rgba(255,255,255,0.5)', marginTop:'60px', lineHeight:1.2}}>
                     Beacon me enseñó que un buen producto no nace<br/>de tener más funcionalidades.
                   </p>
-                  <p style={{fontFamily:"'Plus Jakarta Sans', sans-serif", fontWeight:150, fontSize:'18px', color:'rgba(255,255,255,0.5)', marginTop:'8px', lineHeight:1.7}}>
+                  <p style={{fontFamily:"'Plus Jakarta Sans', sans-serif", fontWeight:150, fontSize:'18px', color:'rgba(255,255,255,0.5)', marginTop:'56px', lineHeight:1.7}}>
                     Nace de eliminar las fricciones correctas.
                   </p>
                   {/* 2026-10-19, a pedido de Ana: suma más intención a los
                       aprendizajes de Beacon -- en el verde de marca (#B0FF92),
                       igual que el resto de las frases destacadas del case. */}
-                  <p style={{fontFamily:"'Plus Jakarta Sans', sans-serif", fontWeight:150, fontSize:'18px', color:'#B0FF92', marginTop:'24px', lineHeight:1.7}}>
+                  <p style={{fontFamily:"'Plus Jakarta Sans', sans-serif", fontWeight:150, fontSize:'18px', color:'#B0FF92', marginTop:'4px', lineHeight:1.7}}>
                     El diseño puede generar valor real en problemas de negocio que no son obvios ni atractivos.
                   </p>
                   {/* 2026-10-19, a pedido de Ana: versión corta de los 3
@@ -3590,7 +3621,7 @@ function ProjectTransition({ color, onClose, projectName, projectColor, onViewBe
                       ¿Quieres ver el proceso completo? Documenté cada decisión, paso a paso.
                     </p>
                     <div style={{marginTop:'24px'}}>
-                      <VerProductoBtn texto="Documentación" icon={notionIcon} href="https://app.notion.com/p/Beacon-3ecf6a9b19048045bb43c323de1c0cef?source=copy_link" width="170px" hoverWidth="190px" />
+                      <VerProductoBtn texto="Documentación" icon={notionIcon} href="https://app.notion.com/p/Beacon-3ecf6a9b19048045bb43c323de1c0cef?source=copy_link" width="170px" hoverWidth="190px" dark />
                     </div>
                   </div>
                   {/* 2026-10-20, a pedido de Ana: mismo patrón "Sigue viendo
@@ -3661,7 +3692,7 @@ function ProjectTransition({ color, onClose, projectName, projectColor, onViewBe
                             <p style={{fontFamily:"'Plus Jakarta Sans', sans-serif", fontSize:'13px', fontWeight:500, color:'rgba(26,26,26,0.65)', lineHeight:'20px', minHeight:'60px', margin:0}}>
                               {['Investigación UX', 'Estrategia de Producto', 'Diseño de Interfaz', 'Colaboración con desarrollo'].join(' ✳ ')}
                             </p>
-                            <p style={{fontFamily:"'Plus Jakarta Sans', sans-serif", fontWeight: huellaMiniCardHovered ? 800 : 700, fontSize:'24px', color:'#1A1A1A', marginTop:'0', marginBottom:0, transition:'font-weight 0.2s ease'}}>Huella</p>
+                            <p style={{fontFamily:"'Plus Jakarta Sans', sans-serif", fontWeight: huellaMiniCardHovered ? 800 : 700, fontSize:'24px', color:'#1A1A1A', marginTop:'0', marginBottom:0, transition:'font-weight 0.2s ease'}}>Una experiencia de diseño construida junto a desarrolladores</p>
                             <div onClick={() => runCloseAnimation(onViewHuella)} style={{display:'flex', alignItems:'center', gap:'8px', marginTop:'12px', cursor:'pointer'}}>
                               <span style={{fontFamily:"'Plus Jakarta Sans', sans-serif", fontSize:'14px', lineHeight:1, fontWeight: huellaMiniCardHovered ? 700 : 400, color:'rgba(26,26,26,0.6)', transition:'font-weight 0.2s ease'}}>Ver bitácora</span>
                               <svg width="14" height="14" viewBox="0 0 14 14" fill="none" style={{display:'block', flexShrink:0}}>
@@ -3755,7 +3786,7 @@ function ProjectTransition({ color, onClose, projectName, projectColor, onViewBe
                 <CarouselDots count={theaCardLayers.length} activeIndex={theaCardsLayer} onChange={setTheaCardsLayer} color="#2ECCA6" active={quotesCarouselVisible} />
               </div>
               <div style={{marginTop:'64px', width:'80%', paddingLeft:'8px', display:'flex'}}>
-                <VerProductoBtn texto="Contexto de entrevistas" icon={notionIcon} href="https://app.notion.com/p/Entrevistas-Theaveling-1a5f6a9b19048048bc19e69f946917fe?source=copy_link" width="230px" hoverWidth="250px" />
+                <VerProductoBtn texto="Contexto de entrevistas" icon={notionIcon} href="https://app.notion.com/p/Entrevistas-Theaveling-1a5f6a9b19048048bc19e69f946917fe?source=copy_link" width="230px" hoverWidth="250px" dark />
               </div>
               <p style={{fontFamily:"'Plus Jakarta Sans', sans-serif", fontWeight:300, fontSize:'32px', color:'rgba(255,255,255,0.5)', lineHeight:1.5, marginTop:'56px', width:'80%', paddingLeft:'8px'}}>
                 Tres cosas hacían especialmente difícil el descubrimiento:
@@ -3919,7 +3950,7 @@ function ProjectTransition({ color, onClose, projectName, projectColor, onViewBe
                 <span style={{color:'#2ECCA6'}}>Cada entrada responde a una intención diferente:</span> dejarse guiar por una selección, explorar lo más reservado, encontrar nuevos descubrimientos o entrar directamente por una disciplina o tipo de propuesta.
               </p>
               <div style={{marginTop:'40px', width:'80%', paddingLeft:'8px', display:'flex'}}>
-                <VerProductoBtn texto="Arquitectura" icon={notionIcon} href="https://app.notion.com/p/Sitemap-Theaveling-3eef6a9b19048009a898f668635ec529?source=copy_link" width="150px" hoverWidth="170px" />
+                <VerProductoBtn texto="Arquitectura" icon={notionIcon} href="https://app.notion.com/p/Sitemap-Theaveling-3eef6a9b19048009a898f668635ec529?source=copy_link" width="150px" hoverWidth="170px" dark />
               </div>
               <p style={{fontFamily:"'Plus Jakarta Sans', sans-serif", fontWeight:300, fontSize:'32px', color:'rgba(255,255,255,0.5)', lineHeight:1.5, marginTop:'40px', width:'80%', paddingLeft:'8px'}}>
                 Llegar a este punto, también fue posible analizando si alguien más había encontrado esta oportunidad.
@@ -3932,7 +3963,7 @@ function ProjectTransition({ color, onClose, projectName, projectColor, onViewBe
                 <span style={{display:'block', marginTop:'16px'}}>Ahí encontré el espacio para Theaveling: no solo reunir experiencias, <span style={{color:'#2ECCA6'}}>sino decidir cómo hacerlas visibles y descubribles.</span></span>
               </p>
               <div style={{marginTop:'40px', width:'80%', paddingLeft:'8px', display:'flex'}}>
-                <VerProductoBtn texto="Análisis competitivo" icon={notionIcon} href="https://app.notion.com/p/An-lisis-competitivo-3f3f6a9b190480bd8d94f40829481218?source=copy_link" width="200px" hoverWidth="220px" />
+                <VerProductoBtn texto="Análisis competitivo" icon={notionIcon} href="https://app.notion.com/p/An-lisis-competitivo-3f3f6a9b190480bd8d94f40829481218?source=copy_link" width="200px" hoverWidth="220px" dark />
               </div>
               <div data-hairline='true' style={{width:'calc(100% + 8px)', height:'0.5px', marginTop:'64px', marginLeft:'-8px', backgroundColor:'rgba(255,255,255,0.12)'}}/>
               <p style={{fontFamily:"'Plus Jakarta Sans', sans-serif", fontWeight:150, fontSize:'18px', color:'#2ECCA6', lineHeight:1.7, marginTop:'48px', width:'80%', paddingLeft:'8px'}}>
@@ -4765,7 +4796,7 @@ function ProjectTransition({ color, onClose, projectName, projectColor, onViewBe
                * componente y estilo que el botón "Benchmark" de más arriba
                * (línea ~2230), solo cambia el texto. */}
               <div style={{marginTop:'40px', width:'80%', paddingLeft:'8px', display:'flex'}}>
-                <VerProductoBtn texto="Userflow" icon={notionIcon} href="https://app.notion.com/p/Userflow-3f2f6a9b190480748051f94d94e8b697?source=copy_link" width="140px" hoverWidth="160px" />
+                <VerProductoBtn texto="Userflow" icon={notionIcon} href="https://app.notion.com/p/Userflow-3f2f6a9b190480748051f94d94e8b697?source=copy_link" width="140px" hoverWidth="160px" dark />
               </div>
               {/* 2026-10-08 (sexagésima vuelta), a pedido de Ana ("con
                * barrita mint"): mismo patrón que los títulos de sección de
@@ -5044,7 +5075,7 @@ function ProjectTransition({ color, onClose, projectName, projectColor, onViewBe
                 * estilo que "Userflow"/"Contexto de entrevistas" más
                 * arriba, cierre de toda la sección de Testing. */}
               <div style={{marginTop:'40px', width:'80%', paddingLeft:'8px', display:'flex'}}>
-                <VerProductoBtn texto="Registro de pruebas" icon={notionIcon} href="https://app.notion.com/p/Registro-de-pruebas-de-usabilidad-3faf6a9b19048064ab16f1005f27e11b?source=copy_link" width="230px" hoverWidth="250px" />
+                <VerProductoBtn texto="Registro de pruebas" icon={notionIcon} href="https://app.notion.com/p/Registro-de-pruebas-de-usabilidad-3faf6a9b19048064ab16f1005f27e11b?source=copy_link" width="230px" hoverWidth="250px" dark />
               </div>
               <p ref={sec07Ref} style={{fontFamily:"'Plus Jakarta Sans', sans-serif", fontWeight:300, fontSize:'32px', color:'rgba(255,255,255,0.5)', lineHeight:1.5, marginTop:'56px', width:'80%', paddingLeft:'8px'}}>
                 ¿Qué cambió en mi manera de entender y abordar el problema después de trabajar en Theaveling?
@@ -5158,7 +5189,7 @@ function ProjectTransition({ color, onClose, projectName, projectColor, onViewBe
                   El proceso completo, paso a paso, desde la primera entrevista hasta la última decisión de interfaz.
                 </p>
                 <div style={{marginTop:'24px'}}>
-                  <VerProductoBtn texto="Documentación" icon={notionIcon} href="https://app.notion.com/p/Theaveling-3ecf6a9b19048018b9a9dc3c7eead8e3" width="170px" hoverWidth="190px" />
+                  <VerProductoBtn texto="Documentación" icon={notionIcon} href="https://app.notion.com/p/Theaveling-3ecf6a9b19048018b9a9dc3c7eead8e3" width="170px" hoverWidth="190px" dark />
                 </div>
               </div>
               {/* 2026-10-19, a pedido de Ana: ya cerrado el bloque verde de
@@ -5249,7 +5280,7 @@ function ProjectTransition({ color, onClose, projectName, projectColor, onViewBe
                         <p style={{fontFamily:"'Plus Jakarta Sans', sans-serif", fontSize:'13px', fontWeight:500, color:'rgba(26,26,26,0.65)', lineHeight:'20px', minHeight:'60px', margin:0}}>
                           {['Investigación UX', 'Estrategia de Producto', 'Diseño de Interfaz', 'Colaboración con desarrollo'].join(' ✳ ')}
                         </p>
-                        <p style={{fontFamily:"'Plus Jakarta Sans', sans-serif", fontWeight: huellaMiniCardHovered ? 800 : 700, fontSize:'24px', color:'#1A1A1A', marginTop:'0', marginBottom:0, transition:'font-weight 0.2s ease'}}>Huella</p>
+                        <p style={{fontFamily:"'Plus Jakarta Sans', sans-serif", fontWeight: huellaMiniCardHovered ? 800 : 700, fontSize:'24px', color:'#1A1A1A', marginTop:'0', marginBottom:0, transition:'font-weight 0.2s ease'}}>Una experiencia de diseño construida junto a desarrolladores</p>
                         <div onClick={() => runCloseAnimation(onViewHuella)} style={{display:'flex', alignItems:'center', gap:'8px', marginTop:'12px', cursor:'pointer'}}>
                           <span style={{fontFamily:"'Plus Jakarta Sans', sans-serif", fontSize:'14px', lineHeight:1, fontWeight: huellaMiniCardHovered ? 700 : 400, color:'rgba(26,26,26,0.6)', transition:'font-weight 0.2s ease'}}>Ver bitácora</span>
                           <svg width="14" height="14" viewBox="0 0 14 14" fill="none" style={{display:'block', flexShrink:0}}>
@@ -5517,6 +5548,12 @@ export default function Home() {
   const [misVisible, setMisVisible] = React.useState(false)
   const [misRounded, setMisRounded] = React.useState(true)
   const [notesDisintegrating, setNotesDisintegrating] = React.useState(false)
+  // 2026-11-27, a pedido de Ana: antes, el panel de notas de la intro (el
+  // texto que se escribe solo, tipo "// field notes:") bloqueaba el scroll
+  // hasta terminar de tipear. Ahora, si la persona scrollea mientras todavía
+  // se está escribiendo, se completan las notas al instante y se avanza igual
+  // — el panel ya no secuestra el scroll.
+  const [notesSkip, setNotesSkip] = React.useState(false)
   const [phase, setPhase] = React.useState('notes')
   const [zoomProgress, setZoomProgress] = React.useState(0)
   const [projectsText, setProjectsText] = React.useState('')
@@ -6528,30 +6565,48 @@ export default function Home() {
       // de Proyectos) ya usan los refs correctos.)
 
       if (phase === 'notes') {
-        if (!notesCompleteRef.current) return
         e.preventDefault()
         if (wheelLockRef.current) return
         wheelLockRef.current = true
-        setPhase('zooming')
-        zoomProgressRef.current = 0
-        setZoomProgress(0)
-        const animate = () => {
-          zoomProgressRef.current = Math.min(1, zoomProgressRef.current + 0.03)
-          setZoomProgress(zoomProgressRef.current)
-          if (zoomProgressRef.current < 1) {
-            requestAnimationFrame(animate)
-          } else {
-            setPhase('projects')
-            setActiveLink('Proyectos')
-            wheelLockRef.current = false
-            justEnteredProjectsRef.current = performance.now()
-            if (!projectsTypedRef.current) {
-              projectsTypedRef.current = true
-              setTimeout(() => typeProjectsText(), 400)
+        const runZoom = () => {
+          setPhase('zooming')
+          zoomProgressRef.current = 0
+          setZoomProgress(0)
+          const animate = () => {
+            zoomProgressRef.current = Math.min(1, zoomProgressRef.current + 0.03)
+            setZoomProgress(zoomProgressRef.current)
+            if (zoomProgressRef.current < 1) {
+              requestAnimationFrame(animate)
+            } else {
+              setPhase('projects')
+              setActiveLink('Proyectos')
+              wheelLockRef.current = false
+              justEnteredProjectsRef.current = performance.now()
+              if (!projectsTypedRef.current) {
+                projectsTypedRef.current = true
+                setTimeout(() => typeProjectsText(), 400)
+              }
             }
           }
+          requestAnimationFrame(animate)
         }
-        requestAnimationFrame(animate)
+        // Si la persona scrollea antes de que el tipeo del panel de notas
+        // termine, ya no se le bloquea el scroll: las notas se completan al
+        // instante (notesSkip) y se avanza igual al zoom hacia Proyectos.
+        // Antes, con el tipeo a medias, este handler devolvía sin hacer nada
+        // y —como el body está con overflow:hidden— el scroll quedaba
+        // secuestrado hasta que la última línea terminara de escribirse.
+        if (!notesCompleteRef.current) {
+          setNotesSkip(true)
+          // El zoom toma como origen el cursor del final del texto
+          // (cursorPos), que recién queda medido cuando el tipeo se da por
+          // completo (ver onComplete, ~100ms después). Por eso el zoom se
+          // arranca un instante más tarde: si arrancara ya, el origen
+          // saltaría del centro al cursor a mitad de la animación.
+          setTimeout(runZoom, 180)
+          return
+        }
+        runZoom()
         return
       }
 
@@ -7144,7 +7199,7 @@ export default function Home() {
         </div>
         <div style={{flex:1, paddingTop:'0', marginTop:'-60px', paddingLeft:'40px', position:'relative', opacity: phase === 'zooming' ? Math.max(0, 1 - zoomProgress * 1.5) : phase === 'projects' ? 0 : 1}}>
           <div id="notes-container" ref={notesRef} style={{}}>
-            <SequentialTyping ref={endCursorRef} keepCursorVisible={phase === 'zooming' || phase === 'rewinding'} hideCursor={phase === 'zooming' || phase === 'rewinding' || phase === 'projects'} onComplete={() => {
+            <SequentialTyping ref={endCursorRef} skip={notesSkip} keepCursorVisible={phase === 'zooming' || phase === 'rewinding'} hideCursor={phase === 'zooming' || phase === 'rewinding' || phase === 'projects'} onComplete={() => {
               notesCompleteRef.current = true
               setTimeout(() => {
                 if (endCursorRef.current) {
