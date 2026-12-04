@@ -704,7 +704,7 @@ export function CarouselDots({ count, activeIndex, onChange, duration = 14000, c
 // quitala, despues veo eso"): la 6ta foto (moodbar06) se saca del
 // carrusel -- no le convenció. El import y el archivo
 // (moodbar-06.webp) se dejan en assets por si la retoma más adelante.
-const MOODBAR_ITEMS = [
+export const MOODBAR_ITEMS = [
   { id: 1, image: moodbar01, color: '#F31006' },
   { id: 2, image: moodbar02, color: '#2ECCA6' },
   { id: 3, image: moodbar03, color: '#F31006' },
@@ -817,7 +817,7 @@ function TheaMoodbarGallery({ scrollContainerRef, sec05Ref }) {
        * en flujo normal, ANTES del contenedor sticky -- se van con el
        * scroll normal de la página en vez de quedar fijos, y "Una
        * identidad..." queda como primer hijo del sticky. */}
-      <p style={{fontFamily:"'Plus Jakarta Sans', sans-serif", fontWeight:150, fontSize:'18px', color:'rgba(255,255,255,0.5)', lineHeight:1.7, margin:0, width:'80%', paddingLeft:'8px'}}>
+      <p style={{fontFamily:"'Plus Jakarta Sans', sans-serif", fontWeight:150, fontSize:'18px', color:'rgba(255,255,255,0.5)', lineHeight:1.7, margin:0, marginTop:'80px', width:'80%', paddingLeft:'8px'}}>
         <span style={{display:'inline-block', width:'4px', height:'22px', background:'#2ECCA6', borderRadius:'2px', marginRight:'10px', verticalAlign:'middle', position:'relative', top:'-6px'}}/><span style={{fontFamily:"'Satoshi', sans-serif", fontWeight:500, fontSize:'30px', color:'#F5F7F7'}}>La interfaz tenía que sentirse como la escena que estaba intentando descubrir.</span>
       </p>
       <p style={{fontFamily:"'Plus Jakarta Sans', sans-serif", fontWeight:150, fontSize:'18px', color:'rgba(255,255,255,0.5)', lineHeight:1.7, marginTop:'24px', width:'80%', paddingLeft:'8px'}}>
@@ -1068,7 +1068,7 @@ function TheaColorGrid() {
           * este texto (y, con él, la paleta que viene después, que se
           * mueve junto sin que cambie el gap de 110px entre ambos --
           * ese margen sigue intacto, no se toca). */}
-        <p style={{fontFamily:"'Plus Jakarta Sans', sans-serif", fontWeight:150, fontSize:'18px', color:'#2ECCA6', lineHeight:1.7, margin:0, marginTop:'40px'}}>
+        <p style={{fontFamily:"'Plus Jakarta Sans', sans-serif", fontWeight:150, fontSize:'18px', color:'#2ECCA6', lineHeight:1.7, margin:0, marginTop:'-24px'}}>
           Del concepto al sistema visual.
         </p>
         <p style={{fontFamily:"'Plus Jakarta Sans', sans-serif", fontWeight:150, fontSize:'18px', color:'rgba(255,255,255,0.5)', lineHeight:1.7, marginTop:'16px'}}>
@@ -1215,7 +1215,7 @@ function TheaColorGrid() {
 // inesperado"/"La escena alternativa"/"Teatro, danza y performance" son
 // los ejemplos reales de Figma (01.2 — Typography), y "Ver ticket" es el
 // texto real del botón en ReservationCard.tsx.
-function TheaTypeSpecimen({ label, glyph, fontFamily, rows }) {
+export function TheaTypeSpecimen({ label, glyph, fontFamily, rows }) {
   return (
     <div style={{flex:'1 1 0', minWidth:0}}>
       <div style={{fontFamily, fontWeight:100, fontSize:'180px', lineHeight:1, color:'#F5F7F7'}}>
@@ -1966,7 +1966,7 @@ function HuellaCommentPin({ size = 44 }) {
   )
 }
 
-function HuellaCommentCard({ width }) {
+export function HuellaCommentCard({ width, pinStyle }) {
   return (
     <div style={{ position: 'relative', width: width ? `${width}px` : '100%' }}>
       <div style={{
@@ -2008,7 +2008,7 @@ function HuellaCommentCard({ width }) {
           </div>
         </div>
       </div>
-      <div style={{ position: 'absolute', top: '26px', right: '-54px' }}>
+      <div style={{ position: 'absolute', ...(pinStyle || { top: '26px', right: '-54px' }) }}>
         <HuellaCommentPin size={36} />
       </div>
     </div>
@@ -2022,7 +2022,7 @@ function HuellaCommentCard({ width }) {
 // un poco más ancha que la anterior, con espacio entre ellas, igual que
 // en su captura). Van al lado del comentario, en la misma columna donde
 // arriba están la paleta y el contrast checker.
-function HuellaWhatsappCascade() {
+export function HuellaWhatsappCascade() {
   // 2026-11-22, a pedido de Ana: `ar` (relación de aspecto real de cada PNG,
   // medida sobre el archivo) se usa como aspect-ratio para que estas
   // imágenes RESERVEN su alto antes de cargar. Están arriba del ancla
@@ -3015,7 +3015,7 @@ function ProjectTransition({ color, onClose, projectName, projectColor, onViewBe
                   </div>
                   <span style={{fontFamily:"'Didact Gothic', sans-serif", fontSize:'200px', fontWeight:700, color:'transparent', WebkitTextStroke:'0.1px #B0FF92', lineHeight:0.5, display:'block', textAlign:'right', marginTop:'-10px', paddingRight:'40px'}}>❞</span>
                   <div style={{marginTop:'40px', width:'80%', display:'flex'}}>
-                    <VerProductoBtn texto="Contexto de investigación" icon={notionIcon} href="https://app.notion.com/p/M-todos-de-investigaci-n-Beacon-3ecf6a9b190480ebbecac014f5587491?source=copy_link" width="230px" hoverWidth="250px" dark />
+                    <VerProductoBtn texto="Contexto de investigación" href="https://app.notion.com/p/M-todos-de-investigaci-n-Beacon-3ecf6a9b190480ebbecac014f5587491?source=copy_link" width="230px" hoverWidth="250px" dark />
                   </div>
                   <p style={{fontFamily:"'Satoshi', sans-serif", fontWeight:500, fontSize:'32px', color:'rgba(255,255,255,0.5)', marginTop:'80px'}}>
                     {'Eso fue lo primero que quedó claro.'}
@@ -3203,7 +3203,7 @@ function ProjectTransition({ color, onClose, projectName, projectColor, onViewBe
                       de arriba), debajo del bloque del video/carrusel. Mismo
                       componente y patrón que el de Theaveling. */}
                   <div style={{marginTop:'40px', width:'80%', paddingLeft:'8px', display:'flex'}}>
-                    <VerProductoBtn texto="Análisis competitivo" icon={notionIcon} href="https://app.notion.com/p/An-lisis-competitivo-3edf6a9b190480918c4ac1b75e33ce8f?source=copy_link" width="200px" hoverWidth="220px" dark />
+                    <VerProductoBtn texto="Análisis competitivo" href="https://app.notion.com/p/An-lisis-competitivo-3edf6a9b190480918c4ac1b75e33ce8f?source=copy_link" width="200px" hoverWidth="220px" dark />
                   </div>
                   <p ref={sec03Ref} style={{fontFamily:"'Plus Jakarta Sans', sans-serif", fontWeight:300, fontSize:'32px', color:'rgba(255,255,255,0.5)', marginTop:'120px', lineHeight:1.2}}>
                     Antes de diseñar, validé la oportunidad utilizando un framework de Discovery para asegurarme de que el producto respondía a un problema real.
@@ -3621,7 +3621,7 @@ function ProjectTransition({ color, onClose, projectName, projectColor, onViewBe
                       ¿Quieres ver el proceso completo? Documenté cada decisión, paso a paso.
                     </p>
                     <div style={{marginTop:'24px'}}>
-                      <VerProductoBtn texto="Documentación" icon={notionIcon} href="https://app.notion.com/p/Beacon-3ecf6a9b19048045bb43c323de1c0cef?source=copy_link" width="170px" hoverWidth="190px" dark />
+                      <VerProductoBtn texto="Documentación" href="https://app.notion.com/p/Beacon-3ecf6a9b19048045bb43c323de1c0cef?source=copy_link" width="170px" hoverWidth="190px" dark />
                     </div>
                   </div>
                   {/* 2026-10-20, a pedido de Ana: mismo patrón "Sigue viendo
@@ -3692,7 +3692,7 @@ function ProjectTransition({ color, onClose, projectName, projectColor, onViewBe
                             <p style={{fontFamily:"'Plus Jakarta Sans', sans-serif", fontSize:'13px', fontWeight:500, color:'rgba(26,26,26,0.65)', lineHeight:'20px', minHeight:'60px', margin:0}}>
                               {['Investigación UX', 'Estrategia de Producto', 'Diseño de Interfaz', 'Colaboración con desarrollo'].join(' ✳ ')}
                             </p>
-                            <p style={{fontFamily:"'Plus Jakarta Sans', sans-serif", fontWeight: huellaMiniCardHovered ? 800 : 700, fontSize:'24px', color:'#1A1A1A', marginTop:'0', marginBottom:0, transition:'font-weight 0.2s ease'}}>Una experiencia de diseño construida junto a desarrolladores</p>
+                            <p style={{fontFamily:"'Plus Jakarta Sans', sans-serif", fontWeight: huellaMiniCardHovered ? 800 : 700, fontSize:'24px', color:'#1A1A1A', marginTop:'0', marginBottom:0, transition:'font-weight 0.2s ease'}}>Bitácora Huella</p>
                             <div onClick={() => runCloseAnimation(onViewHuella)} style={{display:'flex', alignItems:'center', gap:'8px', marginTop:'12px', cursor:'pointer'}}>
                               <span style={{fontFamily:"'Plus Jakarta Sans', sans-serif", fontSize:'14px', lineHeight:1, fontWeight: huellaMiniCardHovered ? 700 : 400, color:'rgba(26,26,26,0.6)', transition:'font-weight 0.2s ease'}}>Ver bitácora</span>
                               <svg width="14" height="14" viewBox="0 0 14 14" fill="none" style={{display:'block', flexShrink:0}}>
@@ -3725,7 +3725,7 @@ function ProjectTransition({ color, onClose, projectName, projectColor, onViewBe
               </p>
               <p style={{fontFamily:"'Plus Jakarta Sans', sans-serif", fontWeight:150, fontSize:'18px', color:'rgba(255,255,255,0.5)', lineHeight:1.7, marginTop:'24px', width:'80%', paddingLeft:'8px'}}>
                 <span style={{color:'#F5F2EE', fontWeight:500}}>Theaveling empezó con una experiencia personal que abrió una pregunta.</span><br/><br/>
-                Cuando viajé a Buenos Aires, empecé conociendo las experiencias artísticas de los circuitos más visibles. Mi deseo era descubrir algo diferente a lo que encontraba en Avenida Corrientes, el gran corredor teatral de Buenos Aires. Había una oferta enorme, <span style={{color:'#2ECCA6', fontWeight:150}}>pero no necesariamente el tipo de experiencia artística que llamaba mi atención.</span><br/><br/>
+                Cuando viajé a Buenos Aires, empecé conociendo las experiencias artísticas de los circuitos más visibles. Mi deseo era descubrir algo diferente a lo que encontraba en Avenida Corrientes, el gran corredor teatral de Buenos Aires. <span style={{color:'#2ECCA6', fontWeight:150}}>Había una oferta enorme, pero no necesariamente el tipo de experiencia artística que llamaba mi atención.</span><br/><br/>
                 En ese momento, mi desconocimiento hacía que dependiera de lo más conocido o fácil de encontrar. Al adentrarme en la ciudad, descubrí que había mucho más.
               </p>
               <p style={{fontFamily:"'Plus Jakarta Sans', sans-serif", fontWeight:150, fontSize:'18px', color:'rgba(255,255,255,0.5)', lineHeight:1.7, marginTop:'24px', width:'80%', paddingLeft:'8px'}}>
@@ -3890,8 +3890,8 @@ function ProjectTransition({ color, onClose, projectName, projectColor, onViewBe
                   </React.Fragment>
                 ))}
               </div>
-              <p style={{fontFamily:"'Plus Jakarta Sans', sans-serif", fontWeight:150, fontSize:'18px', color:'#2ECCA6', lineHeight:1.7, marginTop:'64px', width:'80%', paddingLeft:'8px'}}>
-                Theaveling no necesitaba mostrarlo todo. Necesitaba diseñar una mejor forma de llegar a experiencias que podían ser relevantes para cada persona.
+              <p style={{fontFamily:"'Plus Jakarta Sans', sans-serif", fontWeight:150, fontSize:'18px', color:'rgba(255,255,255,0.5)', lineHeight:1.7, marginTop:'64px', width:'80%', paddingLeft:'8px'}}>
+                Theaveling no necesitaba mostrarlo todo. <span style={{color:'#2ECCA6'}}>Necesitaba diseñar una mejor forma de llegar a experiencias que podían ser relevantes para cada persona.</span>
               </p>
               <p style={{fontFamily:"'Plus Jakarta Sans', sans-serif", fontWeight:300, fontSize:'32px', color:'rgba(255,255,255,0.5)', lineHeight:1.5, marginTop:'40px', width:'80%', paddingLeft:'8px'}}>
                 La investigación cambió la pregunta inicial.
@@ -3960,7 +3960,7 @@ function ProjectTransition({ color, onClose, projectName, projectColor, onViewBe
               </p>
               <p style={{fontFamily:"'Plus Jakarta Sans', sans-serif", fontWeight:150, fontSize:'18px', color:'rgba(255,255,255,0.5)', lineHeight:1.7, marginTop:'24px', width:'80%', paddingLeft:'8px'}}>
                 Las plataformas no daban el mismo valor a la oferta. Algunas agregaban, otras organizaban, otras transaccionaban y otras introducían un criterio editorial.
-                <span style={{display:'block', marginTop:'16px'}}>Ahí encontré el espacio para Theaveling: no solo reunir experiencias, <span style={{color:'#2ECCA6'}}>sino decidir cómo hacerlas visibles y descubribles.</span></span>
+                <span style={{display:'block', marginTop:'16px'}}>Ahí encontré el espacio para Theaveling: <span style={{color:'#2ECCA6'}}>no solo reunir experiencias, sino decidir cómo hacerlas visibles y descubribles.</span></span>
               </p>
               <div style={{marginTop:'40px', width:'80%', paddingLeft:'8px', display:'flex'}}>
                 <VerProductoBtn texto="Análisis competitivo" icon={notionIcon} href="https://app.notion.com/p/An-lisis-competitivo-3f3f6a9b190480bd8d94f40829481218?source=copy_link" width="200px" hoverWidth="220px" dark />
@@ -4051,7 +4051,7 @@ function ProjectTransition({ color, onClose, projectName, projectColor, onViewBe
                 Pero la card no podía contarlo todo.
               </p>
               <p style={{fontFamily:"'Plus Jakarta Sans', sans-serif", fontWeight:150, fontSize:'18px', color:'#2ECCA6', lineHeight:1.7, marginTop:'8px', width:'80%', paddingLeft:'8px'}}>
-                Una card puede despertar curiosidad, pero la persona necesita más información para decidir si quiere vivir esa experiencia.
+                Una card puede despertar curiosidad, <span style={{color:'#2ECCA6'}}>pero la persona necesita más información para decidir si quiere vivir esa experiencia.</span>
               </p>
 
               {/*
@@ -4959,9 +4959,10 @@ function ProjectTransition({ color, onClose, projectName, projectColor, onViewBe
                 * lado de "Probé el prototipo..." a acá, mismo gap (64px)
                 * para que la posición horizontal quede exactamente igual
                 * (mismo width:80% + paddingLeft:8px del párrafo). */}
-              <div style={{display:'flex', alignItems:'flex-start', justifyContent:'flex-start', gap:'64px', marginTop:'24px'}}>
-                <p style={{fontFamily:"'Plus Jakarta Sans', sans-serif", fontWeight:500, fontSize:'18px', color:'#F5F7F7', lineHeight:1.7, margin:0, width:'80%', paddingLeft:'8px'}}>
-                  Un recorrido que pudieron completar
+              <div style={{display:'flex', alignItems:'flex-start', justifyContent:'flex-start', gap:'64px', marginTop:'64px'}}>
+                <p style={{fontFamily:"'Plus Jakarta Sans', sans-serif", fontWeight:500, fontSize:'18px', color:'#F5F7F7', lineHeight:1.7, margin:0, width:'80%', paddingLeft:'8px', display:'flex', alignItems:'center', gap:'8px'}}>
+                  <Sparkle size={12} color="#2ECCA6" fill="#2ECCA6" strokeWidth={0} style={{flexShrink:0}}/>
+                  <span>Un recorrido que pudieron completar</span>
                 </p>
                 <div
                   ref={testDotRef}
@@ -4982,8 +4983,9 @@ function ProjectTransition({ color, onClose, projectName, projectColor, onViewBe
               {/* 2026-10-16, a pedido de Ana ("abajo de eso esto...
                 * resaltado tambien"): mismo resaltado normal (blanco/
                 * semibold, no mint). */}
-              <p style={{fontFamily:"'Plus Jakarta Sans', sans-serif", fontWeight:500, fontSize:'18px', color:'#F5F7F7', lineHeight:1.7, marginTop:'120px', width:'80%', paddingLeft:'8px'}}>
-                Descubrir sin tener que buscar en tantos lugares
+              <p style={{fontFamily:"'Plus Jakarta Sans', sans-serif", fontWeight:500, fontSize:'18px', color:'#F5F7F7', lineHeight:1.7, marginTop:'72px', width:'80%', paddingLeft:'8px', display:'flex', alignItems:'center', gap:'8px'}}>
+                <Sparkle size={12} color="#2ECCA6" fill="#2ECCA6" strokeWidth={0} style={{flexShrink:0}}/>
+                <span>Descubrir sin tener que buscar en tantos lugares</span>
               </p>
               {/* 2026-10-16, a pedido de Ana: cita de participante (María
                 * José) -- estilo propio de Thea (sin el sistema de
@@ -5011,8 +5013,9 @@ function ProjectTransition({ color, onClose, projectName, projectColor, onViewBe
               {/* 2026-10-16, a pedido de Ana ("abajo de eso esto
                 * resaltado"): mismo resaltado normal (blanco/semibold,
                 * no mint). */}
-              <p style={{fontFamily:"'Plus Jakarta Sans', sans-serif", fontWeight:500, fontSize:'18px', color:'#F5F7F7', lineHeight:1.7, marginTop:'120px', width:'80%', paddingLeft:'8px'}}>
-                El conocimiento local influye en lo que descubres
+              <p style={{fontFamily:"'Plus Jakarta Sans', sans-serif", fontWeight:500, fontSize:'18px', color:'#F5F7F7', lineHeight:1.7, marginTop:'72px', width:'80%', paddingLeft:'8px', display:'flex', alignItems:'center', gap:'8px'}}>
+                <Sparkle size={12} color="#2ECCA6" fill="#2ECCA6" strokeWidth={0} style={{flexShrink:0}}/>
+                <span>El conocimiento local influye en lo que descubres</span>
               </p>
               {/* 2026-10-16, a pedido de Ana: segunda cita de participante
                 * (Juan Sebastián), mismo patrón que la de María José. */}
@@ -5034,8 +5037,9 @@ function ProjectTransition({ color, onClose, projectName, projectColor, onViewBe
               {/* 2026-10-16, a pedido de Ana ("abajo esto resaltado" +
                 * "ponle el punto a esa frase"): mismo resaltado normal
                 * (blanco/semibold, no mint). */}
-              <p style={{fontFamily:"'Plus Jakarta Sans', sans-serif", fontWeight:500, fontSize:'18px', color:'#F5F7F7', lineHeight:1.7, marginTop:'120px', width:'80%', paddingLeft:'8px'}}>
-                La información ayuda a tomar una decisión.
+              <p style={{fontFamily:"'Plus Jakarta Sans', sans-serif", fontWeight:500, fontSize:'18px', color:'#F5F7F7', lineHeight:1.7, marginTop:'72px', width:'80%', paddingLeft:'8px', display:'flex', alignItems:'center', gap:'8px'}}>
+                <Sparkle size={12} color="#2ECCA6" fill="#2ECCA6" strokeWidth={0} style={{flexShrink:0}}/>
+                <span>La información ayuda a tomar una decisión.</span>
               </p>
               {/* 2026-10-16, a pedido de Ana: tercera cita de participante
                 * (María Sofía), mismo patrón que las anteriores. */}
@@ -5059,13 +5063,14 @@ function ProjectTransition({ color, onClose, projectName, projectColor, onViewBe
               {/* 2026-10-18, a pedido de Ana ("subelo un poquito mas"):
                 * marginTop 120px -> 96px, acerca el bloque de "¿Qué me
                 * dejaron las pruebas?" al párrafo de arriba. */}
-              <p style={{fontFamily:"'Plus Jakarta Sans', sans-serif", fontWeight:500, fontSize:'18px', color:'#F5F7F7', lineHeight:1.7, marginTop:'96px', width:'80%', paddingLeft:'8px'}}>
-                ¿Qué me dejaron las pruebas?
+              <p style={{fontFamily:"'Plus Jakarta Sans', sans-serif", fontWeight:500, fontSize:'18px', color:'#F5F7F7', lineHeight:1.7, marginTop:'96px', width:'80%', paddingLeft:'8px', display:'flex', alignItems:'center', gap:'8px'}}>
+                <Sparkle size={12} color="#2ECCA6" fill="#2ECCA6" strokeWidth={0} style={{flexShrink:0}}/>
+                <span>¿Qué me dejaron las pruebas?</span>
               </p>
               {/* 2026-10-16, a pedido de Ana ("y abajo"): cierre de la
                 * sección de testing, dos párrafos de cuerpo normal. */}
               <p style={{fontFamily:"'Plus Jakarta Sans', sans-serif", fontWeight:150, fontSize:'18px', color:'rgba(255,255,255,0.5)', lineHeight:1.7, marginTop:'24px', width:'80%', paddingLeft:'8px'}}>
-                Las pruebas reforzaron dos aspectos de la propuesta: facilitar el descubrimiento mediante una oferta reunida y ofrecer información suficiente para evaluar cada experiencia.
+                Las pruebas reforzaron dos aspectos de la propuesta: <span style={{color:'#2ECCA6'}}>facilitar el descubrimiento mediante una oferta reunida y ofrecer información suficiente para evaluar cada experiencia.</span>
               </p>
               <p style={{fontFamily:"'Plus Jakarta Sans', sans-serif", fontWeight:150, fontSize:'18px', color:'rgba(255,255,255,0.5)', lineHeight:1.7, marginTop:'24px', width:'80%', paddingLeft:'8px'}}>
                 El recorrido de reserva también pudo completarse con el prototipo, aunque esto no significa que todas las decisiones de diseño estén validadas ni que el comportamiento sea equivalente al de un producto en funcionamiento.
@@ -5280,7 +5285,7 @@ function ProjectTransition({ color, onClose, projectName, projectColor, onViewBe
                         <p style={{fontFamily:"'Plus Jakarta Sans', sans-serif", fontSize:'13px', fontWeight:500, color:'rgba(26,26,26,0.65)', lineHeight:'20px', minHeight:'60px', margin:0}}>
                           {['Investigación UX', 'Estrategia de Producto', 'Diseño de Interfaz', 'Colaboración con desarrollo'].join(' ✳ ')}
                         </p>
-                        <p style={{fontFamily:"'Plus Jakarta Sans', sans-serif", fontWeight: huellaMiniCardHovered ? 800 : 700, fontSize:'24px', color:'#1A1A1A', marginTop:'0', marginBottom:0, transition:'font-weight 0.2s ease'}}>Una experiencia de diseño construida junto a desarrolladores</p>
+                        <p style={{fontFamily:"'Plus Jakarta Sans', sans-serif", fontWeight: huellaMiniCardHovered ? 800 : 700, fontSize:'24px', color:'#1A1A1A', marginTop:'0', marginBottom:0, transition:'font-weight 0.2s ease'}}>Bitácora Huella</p>
                         <div onClick={() => runCloseAnimation(onViewHuella)} style={{display:'flex', alignItems:'center', gap:'8px', marginTop:'12px', cursor:'pointer'}}>
                           <span style={{fontFamily:"'Plus Jakarta Sans', sans-serif", fontSize:'14px', lineHeight:1, fontWeight: huellaMiniCardHovered ? 700 : 400, color:'rgba(26,26,26,0.6)', transition:'font-weight 0.2s ease'}}>Ver bitácora</span>
                           <svg width="14" height="14" viewBox="0 0 14 14" fill="none" style={{display:'block', flexShrink:0}}>
@@ -5854,7 +5859,7 @@ export default function Home() {
         i += 1
         setHuellaLogoFrame(i)
         if (i >= huellaLogoFrames.length - 1) clearInterval(id)
-      }, 260)
+      }, 480)
       return true
     })
   }
@@ -8244,62 +8249,130 @@ export default function Home() {
                     04.3. Una identidad que también se construía
                   </p>
                   <div style={{ width: '100%', maxWidth: '960px', display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '40px', alignSelf: 'flex-start' }}>
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', flex: '1 1 0', maxWidth: '700px', minWidth: 0 }}>
-                      <p style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 300, fontSize: '20px', lineHeight: 1.6, margin: 0 }}>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', flex: '1 1 0', maxWidth: '760px', minWidth: 0 }}>
+                      <p style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 500, fontSize: '20px', color: '#2B8095', lineHeight: 1.6, margin: 0 }}>
                         La identidad visual fue tomando forma mientras empezábamos a aplicarla en la interfaz.
                       </p>
                       <p style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 300, fontSize: '20px', lineHeight: 1.6, margin: 0 }}>
                         Nam desarrolló el logo y la paleta cromática. Junto con Alejandra, exploramos la tipografía: comenzamos con Poppins y posteriormente incorporamos Manrope para darle mayor variedad a la interfaz.
                       </p>
+                      <motion.div
+                        initial={{ opacity: 0, y: 16 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ root: huellaLeftPanelRef, once: true, amount: 0.2 }}
+                        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+                        style={{
+                          display: 'grid',
+                          gridTemplateColumns: '1fr 1fr',
+                          gap: '16px',
+                          marginTop: '36px',
+                          marginBottom: '36px',
+                          maxWidth: '520px'
+                        }}
+                      >
+                        <div style={{ background: '#FFFFFF', borderRadius: '12px', padding: '18px 20px', boxShadow: '0 4px 14px rgba(29, 27, 32, 0.08)', display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                          <span style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 500, fontSize: '36px', lineHeight: 1.1, color: '#1D1B20' }}>Aa</span>
+                          <span style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 600, fontSize: '15px', color: '#2B8095' }}>Poppins</span>
+                          <span style={{ fontFamily: "'Poppins', sans-serif", fontWeight: 400, fontSize: '13px', lineHeight: 1.4, color: '#56555A' }}>Titulares, botones y estados</span>
+                        </div>
+                        <div style={{ background: '#FFFFFF', borderRadius: '12px', padding: '18px 20px', boxShadow: '0 4px 14px rgba(29, 27, 32, 0.08)', display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                          <span style={{ fontFamily: "'Manrope', sans-serif", fontWeight: 500, fontSize: '36px', lineHeight: 1.1, color: '#1D1B20' }}>Aa</span>
+                          <span style={{ fontFamily: "'Manrope', sans-serif", fontWeight: 600, fontSize: '15px', color: '#2B8095' }}>Manrope</span>
+                          <span style={{ fontFamily: "'Manrope', sans-serif", fontWeight: 400, fontSize: '13px', lineHeight: 1.4, color: '#56555A' }}>Cuerpo, perfiles y formularios</span>
+                        </div>
+                      </motion.div>
                       <p style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 300, fontSize: '20px', lineHeight: 1.6, margin: 0 }}>
                         Al llevar los colores a los componentes, identificamos que algunas combinaciones necesitaban ajustes para mejorar su legibilidad y accesibilidad. Revisamos tonos específicos sin perder la esencia cromática que buscábamos para Huella.
                       </p>
+                      <div style={{ display: 'flex', flexDirection: 'row', gap: '20px', marginTop: '16px', marginBottom: '16px', alignItems: 'center' }}>
+                        {[
+                          { src: '/uno.svg', alt: 'Muestra de color uno' },
+                          { src: '/dos.svg', alt: 'Muestra de color dos' },
+                          { src: '/tres.svg', alt: 'Muestra de color tres' },
+                          { src: '/cuatro.svg', alt: 'Muestra de color cuatro' }
+                        ].map(({ src, alt }, i) => (
+                          <motion.img
+                            key={src}
+                            src={src}
+                            alt={alt}
+                            loading="lazy"
+                            decoding="async"
+                            initial={{ opacity: 0.2, filter: 'blur(6px)', scale: 0.96 }}
+                            whileInView={{
+                              opacity: 1,
+                              filter: 'blur(0px)',
+                              scale: i === 0 ? [0.96, 1, 1, 0.72] : 1
+                            }}
+                            viewport={{ root: huellaLeftPanelRef, once: true, amount: 0.2 }}
+                            transition={i === 0
+                              ? {
+                                  opacity: { duration: 0.75, ease: [0.22, 1, 0.36, 1] },
+                                  filter: { duration: 0.75, ease: [0.22, 1, 0.36, 1] },
+                                  scale: { duration: 2.1, times: [0, 0.357, 0.65, 1], ease: [0.22, 1, 0.36, 1] }
+                                }
+                              : { duration: 0.75, delay: i * 0.2, ease: [0.22, 1, 0.36, 1] }}
+                            style={{ width: '100px', height: '100px', display: 'block', marginRight: i === 0 ? '16px' : 0 }}
+                          />
+                        ))}
+                      </div>
                       <p style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 300, fontSize: '20px', lineHeight: 1.6, margin: 0 }}>
                         También trabajamos sobre los colores del sistema de estados, revisando algunas sugerencias iniciales para que funcionaran mejor dentro de la interfaz.
                       </p>
+                      <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', marginTop: '8px', marginBottom: '8px', alignItems: 'flex-start', alignSelf: 'center' }}>
+                        <div style={{ display: 'flex', flexDirection: 'row', gap: '36px', justifyContent: 'flex-start', alignItems: 'center' }}>
+                          {[
+                            { color: '#EB5F3E', label: 'Sugerencia inicial rojo' },
+                            { color: '#FFDC34', label: 'Sugerencia inicial amarillo' },
+                            { color: '#55BAA8', label: 'Sugerencia inicial verde' }
+                          ].map(({ color, label }, i) => (
+                            <motion.div
+                              key={color}
+                              aria-label={label}
+                              initial={{ opacity: 0.2, filter: 'blur(6px)', scale: 0.96 }}
+                              whileInView={{
+                                opacity: 1,
+                                filter: 'blur(0px)',
+                                scale: 1
+                              }}
+                              viewport={{ root: huellaLeftPanelRef, once: true, amount: 0.2 }}
+                              transition={{ duration: 0.65, delay: i * 0.15, ease: [0.22, 1, 0.36, 1] }}
+                              style={{ width: '72px', height: '72px', borderRadius: '14px', backgroundColor: color, border: '1px solid rgba(29, 27, 32, 0.08)', flexShrink: 0 }}
+                            />
+                          ))}
+                        </div>
+                        <div style={{ display: 'flex', flexDirection: 'row', gap: '20px', justifyContent: 'flex-start', alignItems: 'center' }}>
+                          {[
+                            { color: '#F8390C', label: 'Semáforo rojo' },
+                            { color: '#F9D111', label: 'Semáforo amarillo' },
+                            { color: '#24AD64', label: 'Semáforo verde' }
+                          ].map(({ color, label }, i) => (
+                            <motion.div
+                              key={color}
+                              aria-label={label}
+                              initial={{ opacity: 0.2, filter: 'blur(6px)', scale: 0.96 }}
+                              whileInView={{
+                                opacity: 1,
+                                filter: 'blur(0px)',
+                                scale: 1
+                              }}
+                              viewport={{ root: huellaLeftPanelRef, once: true, amount: 0.2 }}
+                              transition={{ duration: 0.75, delay: 0.55 + i * 0.15, ease: [0.22, 1, 0.36, 1] }}
+                              style={{ width: '100px', height: '100px', borderRadius: '18px', backgroundColor: color, border: '1px solid rgba(29, 27, 32, 0.08)', flexShrink: 0 }}
+                            />
+                          ))}
+                        </div>
+                      </div>
                       <p style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 500, fontSize: '20px', color: '#2B8095', lineHeight: 1.6, margin: 0 }}>
                         Más que definir una identidad y aplicarla sin cambios, fue un proceso de adaptación entre lo visual y las necesidades concretas del producto.
                       </p>
                     </div>
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', flexShrink: 0, paddingTop: '4px' }}>
-                      {[
-                        { src: '/uno.svg', alt: 'Muestra de color uno' },
-                        { src: '/dos.svg', alt: 'Muestra de color dos' },
-                        { src: '/tres.svg', alt: 'Muestra de color tres' },
-                        { src: '/cuatro.svg', alt: 'Muestra de color cuatro' }
-                      ].map(({ src, alt }, i) => (
-                        <motion.img
-                          key={src}
-                          src={src}
-                          alt={alt}
-                          loading="lazy"
-                          decoding="async"
-                          initial={{ opacity: 0.2, filter: 'blur(6px)', scale: 0.96 }}
-                          whileInView={{
-                            opacity: 1,
-                            filter: 'blur(0px)',
-                            scale: i === 0 ? [0.96, 1, 1, 0.72] : 1
-                          }}
-                          viewport={{ root: huellaLeftPanelRef, once: true, amount: 0.2 }}
-                          transition={i === 0
-                            ? {
-                                opacity: { duration: 0.75, ease: [0.22, 1, 0.36, 1] },
-                                filter: { duration: 0.75, ease: [0.22, 1, 0.36, 1] },
-                                scale: { duration: 2.1, times: [0, 0.357, 0.65, 1], ease: [0.22, 1, 0.36, 1] }
-                              }
-                            : { duration: 0.75, delay: i * 0.2, ease: [0.22, 1, 0.36, 1] }}
-                          style={{ width: '100px', height: '100px', display: 'block', marginBottom: i === 0 ? '24px' : 0 }}
-                        />
-                      ))}
-                    </div>
                   </div>
-                  <div style={{ width: '100%', marginTop: '24px', display: 'flex', alignSelf: 'flex-start' }}>
-                    <VerProductoBtn
-                      texto="Design System"
-                      href="https://www.figma.com/design/KphzvE2hPhFfBZrAZkx2k2/Huella?node-id=1826-1180&t=DB69khhEi4VNx9Zl-1"
-                      width="160px"
-                      hoverWidth="180px"
-                      containerJustify="flex-start"
+                  <div style={{ width: '100%', maxWidth: '760px', marginTop: '24px', alignSelf: 'center' }}>
+                    <iframe
+                      title="Design System de Huella en Figma"
+                      style={{ border: '1px solid rgba(0, 0, 0, 0.1)', borderRadius: '8px', width: '100%', height: '450px', display: 'block' }}
+                      src="https://embed.figma.com/design/KphzvE2hPhFfBZrAZkx2k2/Huella?node-id=1826-1180&embed-host=share"
+                      allowFullScreen
                     />
                   </div>
                   <p style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 500, fontSize: '20px', color: '#7A7A80', lineHeight: 1.6, margin: '24px 0 0', maxWidth: '760px' }}>
@@ -8346,14 +8419,15 @@ export default function Home() {
                     <p style={{ maxWidth: '760px', fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 500, fontSize: '20px', color: '#2B8095', lineHeight: 1.6, margin: 0 }}>
                       Así es como las decisiones fueron tomando forma en la experiencia.
                     </p>
-                    <div ref={huellaPrototypeRef} style={{ alignSelf: 'center', width: '320px', height: '690px', display: 'flex', justifyContent: 'center', overflow: 'hidden', borderRadius: '32px', border: '1px solid rgba(0, 0, 0, 0.08)', background: 'transparent', padding: 0, boxSizing: 'border-box', margin: '64px 0' }}>
+                    <div ref={huellaPrototypeRef} style={{ alignSelf: 'center', width: '320px', height: '710px', display: 'flex', justifyContent: 'center', alignItems: 'center', overflow: 'hidden', borderRadius: '36px', border: '8px solid #185360', boxShadow: '0 10px 28px rgba(29, 27, 32, 0.16)', background: '#F1F1F1', padding: 0, boxSizing: 'border-box', margin: '64px 0' }}>
                       <iframe
                         title="Prototipo de Huella en Figma"
-                        width="320"
-                        height="690"
+                        width="440"
+                        height="950"
+                        scrolling="no"
                         src={huellaPrototypeLoaded ? "https://embed.figma.com/proto/KphzvE2hPhFfBZrAZkx2k2/Huella?node-id=1674-1179&viewport=322%2C186%2C0.05&scaling=contain&content-scaling=fixed&starting-point-node-id=1674%3A1179&page-id=11%3A2&embed-host=share&hide-ui=1&hotspot-hints=0" : undefined}
                         allowFullScreen
-                        style={{ border: 'none', transform: 'scale(1.28)', transformOrigin: 'center center' }}
+                        style={{ border: 'none', flexShrink: 0, transform: 'scale(0.9)', transformOrigin: 'center center' }}
                       />
                     </div>
                     <p style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 500, fontSize: '20px', color: '#7A7A80', lineHeight: 1.6, margin: 0, maxWidth: '760px' }}>
@@ -8368,7 +8442,7 @@ export default function Home() {
                     <p style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 300, fontSize: '20px', lineHeight: 1.6, margin: 0, maxWidth: '760px' }}>
                       Huella me permitió entender que diseñar un producto va incluso más allá de encontrar una solución. También implica cuestionar lo que parece evidente, tomar decisiones con lo que tenemos y reconocer qué hace falta para que una idea pueda llevarse adelante.
                     </p>
-                    <p style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 300, fontSize: '20px', lineHeight: 1.6, margin: 0, maxWidth: '760px' }}>
+                    <p style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 500, fontSize: '20px', color: '#2B8095', lineHeight: 1.6, margin: 0, maxWidth: '760px' }}>
                       No todo depende del diseño, pero el diseño también consiste en entender esas condiciones.
                     </p>
                     <p style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 500, fontSize: '20px', lineHeight: 1.6, margin: '88px 0 0 0', maxWidth: '760px' }}>
@@ -8705,7 +8779,7 @@ export default function Home() {
                 </div>
               </div>
               <div style={{display:'flex', flexWrap:'wrap', justifyContent:'center', alignItems:'center', gap:'130px', paddingLeft:'80px', paddingRight:'80px', paddingTop:'120px', paddingBottom:'100px'}}>
-                <img src={anaPhoto} style={{maxHeight:'75vh', width:'auto', maxWidth:'38vw', objectFit:'contain', flexShrink:0, borderRadius:'16px'}}/>
+                <img src={anaPhoto} style={{maxHeight:'75vh', width:'auto', maxWidth:'38vw', objectFit:'contain', flexShrink:0, border:'1px solid #F5F2EE', boxShadow:'2px 2px 0 #F5F2EE'}}/>
                 <div style={{display:'flex', flexDirection:'column', gap:'38px', maxWidth:'480px', paddingTop:'0'}}>
                   <p style={{fontFamily:"'Plus Jakarta Sans', sans-serif", fontWeight:500, fontSize:'30px', lineHeight:1.3, letterSpacing:'-0.01em', color:'#F5F2EE', margin:0}}>
                     No llegué al diseño desde el diseño.

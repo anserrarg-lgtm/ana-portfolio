@@ -426,6 +426,7 @@ html.mbl-active #root {
   line-height: 1.8;
   color: rgba(26, 26, 26, 0.55);
   white-space: pre-wrap;
+  min-height: 66px;
 }
 
 /* ---- Section header ---- */
@@ -446,7 +447,8 @@ html.mbl-active #root {
 /* La sección de Proyectos va más pegada al hero: "> Projects/" y las cards
    suben un poco hacia el hero. */
 .mbl-section--projects {
-  padding-top: 16px;
+  padding-top: 0;
+  margin-top: -16px;
 }
 
 /* ---- Encabezado de Proyectos (igual al desktop: "> Projects/") ---- */
@@ -721,14 +723,14 @@ html.mbl-active #root {
 
 /* Variante compacta: va al lado del nombre en las cards del home. */
 .mbl-btn--sm .mbl-btn__label {
-  padding: 8px 11px;
-  min-height: 38px;
-  font-size: 12px;
+  padding: 5px 9px;
+  min-height: 30px;
+  font-size: 11px;
 }
 
 .mbl-btn--sm .mbl-btn__circle {
-  width: 34px;
-  height: 34px;
+  width: 28px;
+  height: 28px;
 }
 
 /* Variante del CTA del panel del caso (mobile). Mismo tamaño que el botón de
@@ -746,17 +748,17 @@ html.mbl-active #root {
 }
 
 .mbl-btn--case .mbl-btn__label {
-  padding: 8px 11px;
-  min-height: 38px;
-  font-size: 12px;
+  padding: 5px 9px;
+  min-height: 30px;
+  font-size: 11px;
   background: transparent;
   box-shadow: inset 0 0 0 1px currentColor, 2px 2px 0 currentColor;
   color: inherit;
 }
 
 .mbl-btn--case .mbl-btn__circle {
-  width: 34px;
-  height: 34px;
+  width: 28px;
+  height: 28px;
   background: transparent;
   box-shadow: inset 0 0 0 1px currentColor;
   color: inherit;
@@ -765,15 +767,55 @@ html.mbl-active #root {
 /* Excepción Huella: su CTA conserva el relleno del botón del panel derecho
    de su caso en desktop (crema #F5F2EE, con borde y tinta #1A1A1A). */
 .mbl-case--huella .mbl-btn--case .mbl-btn__label {
-  background: #F5F2EE;
-  box-shadow: inset 0 0 0 1px #1A1A1A, 2px 2px 0 #1A1A1A;
-  color: #1A1A1A;
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px #F1F1F1, 2px 2px 0 #F1F1F1;
+  color: #F1F1F1;
 }
 
 .mbl-case--huella .mbl-btn--case .mbl-btn__circle {
-  background: #F5F2EE;
-  box-shadow: inset 0 0 0 1px #1A1A1A;
-  color: #1A1A1A;
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px #F1F1F1;
+  color: #F1F1F1;
+}
+
+.mbl-case--huella .mbl-btn:active .mbl-btn__label {
+  background: #56555A;
+  color: #F1F1F1;
+  box-shadow: inset 0 0 0 1px #56555A;
+}
+
+.mbl-case--huella .mbl-btn:active .mbl-btn__circle {
+  background: #56555A;
+  color: #F1F1F1;
+  box-shadow: inset 0 0 0 1px #56555A;
+}
+
+.mbl-case--beacon .mbl-btn:active .mbl-btn__label {
+  background: #121716;
+  color: #F5F2EE;
+  box-shadow: inset 0 0 0 1px #F5F2EE;
+  transform: translate(1px, 1px);
+}
+
+.mbl-case--beacon .mbl-btn:active .mbl-btn__circle {
+  background: #121716;
+  color: #F5F2EE;
+  box-shadow: inset 0 0 0 1px #F5F2EE;
+  transform: translate(1px, 1px);
+}
+
+.mbl-case--theaveling .mbl-btn:active .mbl-btn__label {
+  background: #011414;
+  color: #F5F2EE;
+  box-shadow: inset 0 0 0 1px #F5F2EE;
+  transform: translate(1px, 1px);
+}
+
+.mbl-case--theaveling .mbl-btn:active .mbl-btn__circle {
+  background: #011414;
+  color: #F5F2EE;
+  box-shadow: inset 0 0 0 1px #F5F2EE;
+  transform: translate(1px, 1px);
 }
 
 /* ============================================
@@ -844,12 +886,12 @@ html.mbl-active #root {
 .mbl-case__floats {
   position: fixed;
   top: 0;
-  left: 0;
   right: 0;
   z-index: 30;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
   padding: 18px;
   /* La barra no se funde entera: cada control maneja su propia aparición (el
      cerrar con un fade y la flecha con su "vuelo", ver JS). */
@@ -882,14 +924,13 @@ html.mbl-active #root {
 
 .mbl-case--huella .mbl-case__float-btn {
   background: #56555A;
-  color: #F1F1F1;
-  box-shadow: inset 0 0 0 1.5px #F1F1F1;
+  color: #FFFFFF;
+  border: 1.5px solid #FFFFFF;
+  box-shadow: none;
 }
 
-/* El cerrar se mantiene a la derecha (aunque no haya CTA) y se funde al
-   aparecer. */
+/* El cerrar se mantiene arriba a la derecha y se funde al aparecer. */
 .mbl-case__float-close {
-  margin-left: auto;
   opacity: 0;
   transition: opacity 0.3s ease;
 }
@@ -963,7 +1004,7 @@ html.mbl-active #root {
   flex-direction: column;
   align-items: flex-start;
   gap: 12px;
-  margin-top: 16px;
+  margin-top: 40px;
 }
 
 .mbl-case__meta {
@@ -1187,6 +1228,11 @@ html.mbl-active #root {
 .mbl-case__content-name--theaveling {
   font-family: 'Sansita', sans-serif;
   color: #F31006;
+  margin-bottom: 18px;
+}
+
+.mbl-case__content-name--theaveling + .mbl-h2 {
+  margin-top: 0;
 }
 
 .mbl-case__content-name--huella {
@@ -1556,6 +1602,27 @@ html.mbl-active #root {
    cierre ("Pensé que alguien ya habría resuelto esto.") reusa estos mismos
    valores, así que comparte el 20px en vez del 22px base. */
 .mbl-h2--intro { color: rgba(255, 255, 255, 0.5); font-size: 20px; }
+
+.mbl-thea-lead {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 300;
+  font-size: 20px;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.5);
+  margin: 28px 0 12px;
+}
+
+.mbl-thea-bar {
+  display: inline-block;
+  width: 4px;
+  height: 18px;
+  background: #2ECCA6;
+  border-radius: 2px;
+  margin-right: 10px;
+  vertical-align: middle;
+  position: relative;
+  top: -2px;
+}
 
 /* Intro del caso con su flecha al lado (mismo gesto que desktop: la flecha
    queda junto al texto y rebota). El texto baja un punto de tamaño para que la
@@ -1939,6 +2006,15 @@ html.mbl-active #root {
   margin-top: 20px;
 }
 
+.mbl-quote-nav--thea {
+  justify-content: center;
+  margin-top: 10px;
+}
+
+.mbl-quote-nav--thea .mbl-quote-nav__arrow {
+  color: #2ECCA6;
+}
+
 .mbl-quote-nav__arrow {
   display: flex;
   align-items: center;
@@ -2053,7 +2129,7 @@ html.mbl-active #root {
 
 .mbl-learn-card__num--thea {
   color: #2ECCA6;
-  text-shadow: 0 0 12px rgba(46, 204, 166, 0.45), 0 0 28px rgba(46, 204, 166, 0.2);
+  text-shadow: none;
 }
 
 .mbl-learn-card__title {
@@ -2242,7 +2318,6 @@ html.mbl-active #root {
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
-  background: #F5F2EE;
 }
 
 .mbl-mini-card:active { transform: scale(0.98); }
@@ -2252,6 +2327,7 @@ html.mbl-active #root {
   height: 240px;
   object-fit: cover;
   display: block;
+  border-radius: 16px 16px 0 0;
 }
 
 .mbl-mini-card__img--huella {
@@ -2265,6 +2341,7 @@ html.mbl-active #root {
 .mbl-mini-card__body {
   padding: 16px;
   background: #F5F2EE;
+  border-radius: 0 0 16px 16px;
 }
 
 .mbl-mini-card__tags {
@@ -2312,7 +2389,6 @@ html.mbl-active #root {
   overflow-y: auto;
   overflow-x: hidden;
   -webkit-overflow-scrolling: touch;
-  animation: mbl-page-up 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @keyframes mbl-page-up {
@@ -2335,7 +2411,6 @@ html.mbl-active #root {
   overflow-y: auto;
   overflow-x: hidden;
   -webkit-overflow-scrolling: touch;
-  animation: mbl-page-up 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .mbl-about__ticker {
@@ -2644,6 +2719,15 @@ html.mbl-active #root {
   margin-bottom: 12px;
 }
 
+.mbl-huella-subsection-label {
+  font-weight: 500;
+  font-size: 16px;
+  color: #7A7A80;
+  line-height: 1.5;
+  margin-top: 24px;
+  margin-bottom: 10px;
+}
+
 .mbl-huella-body {
   font-weight: 300;
   font-size: 16px;
@@ -2738,4 +2822,40 @@ html.mbl-active #root {
   font-weight: 300;
   color: rgba(255, 255, 255, 0.5);
   white-space: nowrap;
+}
+
+
+.mbl-nav__favicon {
+  width: 42px;
+  height: 42px;
+  margin-left: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mbl-nav--boxed .mbl-nav__favicon {
+  background: #F5F2EE;
+  border: 1px solid #1A1A1A;
+  box-shadow: 2px 2px 0 #1A1A1A;
+}
+
+.mbl-nav--dark.mbl-nav--boxed .mbl-nav__favicon {
+  background: #1A1A1A;
+  border-color: #F5F2EE;
+  box-shadow: 2px 2px 0 #F5F2EE;
+}
+
+.mbl-menu__brand--favicon {
+  border-left: none !important;
+  padding-left: 0 !important;
+}
+
+.mbl-menu__brand--favicon::before {
+  display: none !important;
 }
