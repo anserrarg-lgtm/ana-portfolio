@@ -516,7 +516,7 @@ function ConectemosSection({ id, flush = false, emailCopied, onCopyEmail }) {
             <a href="https://www.linkedin.com/in/anaserrano15" target="_blank" rel="noopener noreferrer" className="mbl-contact__link">
               LinkedIn
             </a>
-            <a href="https://drive.google.com/file/d/1nglCbouQRlRcLGpGIxKW45FiVi63f8RQ/view?usp=sharing" target="_blank" rel="noopener noreferrer" className="mbl-contact__link">
+            <a href="https://drive.google.com/uc?export=download&id=1nglCbouQRlRcLGpGIxKW45FiVi63f8RQ" target="_blank" rel="noopener noreferrer" className="mbl-contact__link">
               CV
             </a>
           </div>
@@ -1090,7 +1090,7 @@ export default function MobileHome() {
           <div className="mbl-menu__extras">
             <a
               className="mbl-menu__extra"
-              href="https://drive.google.com/file/d/1nglCbouQRlRcLGpGIxKW45FiVi63f8RQ/view?usp=sharing"
+              href="https://drive.google.com/uc?export=download&id=1nglCbouQRlRcLGpGIxKW45FiVi63f8RQ"
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setMenuOpen(false)}

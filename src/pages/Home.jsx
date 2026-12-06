@@ -9147,7 +9147,7 @@ export default function Home() {
                 <a href="https://www.linkedin.com/in/anaserrano15" target="_blank" rel="noopener noreferrer" className="contact-footer-link" style={{fontFamily:"'Plus Jakarta Sans', sans-serif", fontWeight:400, fontSize:'13px', letterSpacing:'0.04em', textTransform:'uppercase', textDecoration:'none'}}>
                   LinkedIn
                 </a>
-                <a href="https://drive.google.com/file/d/1nglCbouQRlRcLGpGIxKW45FiVi63f8RQ/view?usp=sharing" target="_blank" rel="noopener noreferrer" className="contact-footer-link" style={{fontFamily:"'Plus Jakarta Sans', sans-serif", fontWeight:400, fontSize:'13px', letterSpacing:'0.04em', textTransform:'uppercase', textDecoration:'none'}}>
+                <a href="https://drive.google.com/uc?export=download&id=1nglCbouQRlRcLGpGIxKW45FiVi63f8RQ" target="_blank" rel="noopener noreferrer" className="contact-footer-link" style={{fontFamily:"'Plus Jakarta Sans', sans-serif", fontWeight:400, fontSize:'13px', letterSpacing:'0.04em', textTransform:'uppercase', textDecoration:'none'}}>
                   CV
                 </a>
               </div>
