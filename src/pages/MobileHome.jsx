@@ -1516,8 +1516,11 @@ function BeaconContent({ anchorRef, onOpenCase }) {
       {/* Titular de apertura, igual que en desktop: "Sin ops en la oscuridad"
           con su puntito de luz mint. Va antes del intro. */}
       <p className="mbl-case__tagline">
-        Sin ops en la oscuridad
-        <span className="mbl-case__tagline-dot" />
+        Sin ops en la{' '}
+        <span style={{ whiteSpace: 'nowrap' }}>
+          oscuridad
+          <span className="mbl-case__tagline-dot" />
+        </span>
       </p>
       {/* Contexto: el intro va con la flecha al lado, igual que en desktop
           (misma flecha, mismo giro y misma animación de rebote). El texto baja
@@ -2938,7 +2941,7 @@ function TheavelingContent({ anchorRef, onOpenCase }) {
         El resultado es un sistema documentado que conecta las decisiones visuales con su aplicación en el producto.
       </p>
 
-      <div style={{ marginTop: 28, marginBottom: 32 }}>
+      <div style={{ marginTop: 28, marginBottom: 8, width: '100%' }}>
         <p style={{
           fontFamily: "'IBM Plex Mono', monospace",
           fontSize: 12,
@@ -2949,16 +2952,19 @@ function TheavelingContent({ anchorRef, onOpenCase }) {
         }}>
           Design System — en vivo
         </p>
-        <iframe
-          style={{ border: 'none', display: 'block', width: '100%', borderRadius: 12 }}
-          height="440"
-          src="https://embed.figma.com/design/Bas9SSdMLitN1S37kjFeOy/Design-System-Theaveling?node-id=0-1&embed-host=share"
-          allowFullScreen
-          title="Design System Theaveling"
-        />
+        <div className="mbl-figma-embed-wrapper" style={{ width: '100%', borderRadius: 12, overflow: 'hidden' }}>
+          <iframe
+            style={{ border: 'none', display: 'block', width: '100%', height: 360, borderRadius: 12 }}
+            width="100%"
+            height="360"
+            src="https://embed.figma.com/design/Bas9SSdMLitN1S37kjFeOy/Design-System-Theaveling?node-id=0-1&embed-host=share"
+            allowFullScreen
+            title="Design System Theaveling"
+          />
+        </div>
       </div>
 
-      <p className="mbl-thea-lead">
+      <p className="mbl-thea-lead" style={{ marginTop: 12 }}>
         También diseñé más allá de Figma.
       </p>
       <p className="mbl-body">

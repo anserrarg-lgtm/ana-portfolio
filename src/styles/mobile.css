@@ -603,9 +603,10 @@ html.mbl-active #root {
 /* Nombre grande (Beacon / Theaveling), igual que desktop */
 .mbl-project-card__name {
   font-weight: 700;
-  font-size: 32px;
+  font-size: clamp(22px, 7.2vw, 32px);
   color: #1A1A1A;
   line-height: 1.1;
+  min-width: 0;
 }
 
 /* Theaveling usa Sansita (igual que en desktop) */
@@ -690,6 +691,7 @@ html.mbl-active #root {
   height: 42px;
   background: #F5F2EE;
   box-shadow: inset 0 0 0 1px #1A1A1A;
+  color: #1A1A1A;
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -1658,7 +1660,7 @@ html.mbl-active #root {
 .mbl-case__tagline {
   font-family: 'Plus Jakarta Sans', sans-serif;
   font-weight: 100;
-  font-size: clamp(28px, 8.5vw, 38px);
+  font-size: clamp(22px, 7.5vw, 38px);
   line-height: 1.1;
   letter-spacing: -0.02em;
   color: #F5F7F7;
@@ -1667,6 +1669,24 @@ html.mbl-active #root {
 }
 
 .mbl-case__tagline + .mbl-h2 { margin-top: 0; }
+
+.mbl-figma-embed-wrapper {
+  display: block;
+  width: 100%;
+  margin: 0 auto;
+  border-radius: 12px;
+  overflow: hidden;
+  isolation: isolate;
+  transform: translateZ(0);
+}
+
+.mbl-figma-embed-wrapper iframe {
+  display: block;
+  width: 100%;
+  height: 360px;
+  border: none;
+  border-radius: 12px;
+}
 
 .mbl-case__tagline-dot {
   position: relative;
@@ -1678,7 +1698,7 @@ html.mbl-active #root {
   box-shadow: 0 0 6px #B0FF92, 0 0 12px rgba(176, 255, 146, 0.5);
   vertical-align: top;
   margin-left: 2px;
-  top: -4px;
+  top: -1px;
 }
 
 .mbl-hairline {
@@ -2860,3 +2880,5 @@ html.mbl-active #root {
 .mbl-menu__brand--favicon::before {
   display: none !important;
 }
+
+

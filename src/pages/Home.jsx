@@ -1584,15 +1584,21 @@ function VerProductoBtn({ texto = 'Ver producto', icon, href, onClick, width = '
   // dentro del portfolio, no un link externo) necesita un onClick propio,
   // así que ahora el botón acepta `onClick` además de `href` -- si vienen
   // los dos, gana `onClick` (navegación interna) sobre abrir una pestaña.
+  const isExternalLink = Boolean(!onClick && href)
+  const Tag = isExternalLink ? 'a' : 'div'
   return (
-    <div
+    <Tag
+      href={isExternalLink ? href : undefined}
+      target={isExternalLink ? '_blank' : undefined}
+      rel={isExternalLink ? 'noopener noreferrer' : undefined}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      onClick={onClick ? onClick : href ? () => window.open(href, '_blank', 'noopener,noreferrer') : undefined}
+      onClick={onClick}
       style={{
         display: 'inline-flex',
         alignItems: 'center',
         cursor: 'pointer',
+        textDecoration: 'none',
         justifyContent: containerJustify,
         // 2026-10-19, a pedido de Ana ("tienen como un bug... si uno los
         // toca por el ladito izquierdo"): antes este div no tenía ancho
@@ -1674,7 +1680,7 @@ function VerProductoBtn({ texto = 'Ver producto', icon, href, onClick, width = '
           </svg>
         </div>
       )}
-    </div>
+    </Tag>
   )
 }
 
