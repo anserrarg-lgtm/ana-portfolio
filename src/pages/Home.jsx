@@ -5584,7 +5584,7 @@ function ProjectTransition({ color, onClose, projectName, projectColor, onViewBe
               <iframe
                 src="https://theaveling.vercel.app"
                 title="Theaveling Mobile"
-                style={{ width: '100%', height: '100%', border: 'none', display: 'block' }}
+                style={{ width: 'calc(100% + 18px)', height: '100%', border: 'none', display: 'block' }}
               />
             </div>
             <div
