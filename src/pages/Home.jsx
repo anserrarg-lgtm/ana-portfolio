@@ -2066,6 +2066,7 @@ export function HuellaWhatsappCascade() {
 function ProjectTransition({ color, onClose, projectName, projectColor, onViewBeacon, onViewTheaveling, onViewHuella }) {
   const [progress, setProgress] = React.useState(0)
   const [showRightContent, setShowRightContent] = React.useState(false)
+  const [showTheaMobileModal, setShowTheaMobileModal] = React.useState(false)
   const [closing, setClosing] = React.useState(false)
   const [closeProgress, setCloseProgress] = React.useState(0)
   const [quoteIndex, setQuoteIndex] = React.useState(0)
@@ -5511,15 +5512,116 @@ function ProjectTransition({ color, onClose, projectName, projectColor, onViewBe
             bottom: '40px',
             left: 'auto',
             right: '20px',
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'flex-end',
+            gap: '10px',
             opacity: closing ? 0 : showRightContent ? 1 : 0,
             transform: closing ? 'translateY(20px)' : 'translateY(0)',
             transition: 'opacity 0.4s ease, transform 0.4s ease'
           }}>
-            {/* 2026-10-20, a pedido de Ana: link real de Beacon (das-b2b.vercel.app)
-                para el panel blanco derecho del case -- antes quedaba undefined
-                (sin botón funcional) para cualquier proyecto que no fuera Theaveling. */}
-            <VerProductoBtn texto="Ver la app en vivo" width="200px" hoverWidth="220px" href={projectName === 'Theaveling' ? 'https://theaveling.vercel.app' : 'https://das-b2b.vercel.app'} />
+            {projectName === 'Theaveling' ? (
+              <>
+                <VerProductoBtn texto="App en desktop" width="200px" hoverWidth="220px" href="https://theaveling.vercel.app" />
+                <VerProductoBtn texto="App en mobile" width="200px" hoverWidth="220px" onClick={() => setShowTheaMobileModal(true)} />
+              </>
+            ) : (
+              <VerProductoBtn texto="Ver la app en vivo" width="200px" hoverWidth="220px" href="https://das-b2b.vercel.app" />
+            )}
           </div>
+        )}
+        {showTheaMobileModal && createPortal(
+          <div
+            onClick={() => setShowTheaMobileModal(false)}
+            style={{
+              position: 'fixed',
+              inset: 0,
+              zIndex: 10000,
+              background: 'rgba(0, 0, 0, 0.78)',
+              backdropFilter: 'blur(8px)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: '40px',
+              padding: '24px'
+            }}
+          >
+            <button
+              onClick={() => setShowTheaMobileModal(false)}
+              aria-label="Cerrar"
+              style={{
+                position: 'fixed',
+                top: '24px',
+                right: '24px',
+                width: '36px',
+                height: '36px',
+                borderRadius: '50%',
+                border: '1px solid #1A1A1A',
+                background: '#F5F2EE',
+                color: '#1A1A1A',
+                cursor: 'pointer',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center'
+              }}
+            >
+              <svg width="12" height="12" viewBox="0 0 14 14" fill="none">
+                <path d="M1 1L13 13M13 1L1 13" stroke="#1A1A1A" strokeWidth="1.5" strokeLinecap="round"/>
+              </svg>
+            </button>
+            <div
+              onClick={(e) => e.stopPropagation()}
+              style={{
+                width: '375px',
+                height: 'min(82vh, 740px)',
+                borderRadius: '28px',
+                border: '8px solid #1A1A1A',
+                overflow: 'hidden',
+                background: '#000',
+                boxShadow: '0 24px 60px rgba(0,0,0,0.5)'
+              }}
+            >
+              <iframe
+                src="https://theaveling.vercel.app"
+                title="Theaveling Mobile"
+                style={{ width: '100%', height: '100%', border: 'none', display: 'block' }}
+              />
+            </div>
+            <div
+              onClick={(e) => e.stopPropagation()}
+              style={{
+                background: '#141414',
+                border: '1px solid rgba(255,255,255,0.14)',
+                borderRadius: '16px',
+                padding: '24px',
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                gap: '14px',
+                maxWidth: '220px',
+                textAlign: 'center',
+                position: 'relative'
+              }}
+            >
+              <img
+                src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=https://theaveling.vercel.app"
+                alt="QR Theaveling"
+                width="160"
+                height="160"
+                style={{ borderRadius: '8px', background: '#fff', padding: '6px' }}
+              />
+              <p style={{
+                fontFamily: "'Plus Jakarta Sans', sans-serif",
+                fontSize: '13px',
+                color: '#F5F2EE',
+                margin: 0,
+                lineHeight: 1.4
+              }}>
+                Escanea para abrir en tu celular
+              </p>
+            </div>
+          </div>,
+          document.body
         )}
       </div>
       {progress >= 1 && (
