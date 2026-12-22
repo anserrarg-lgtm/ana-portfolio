@@ -5572,8 +5572,8 @@ function ProjectTransition({ color, onClose, projectName, projectColor, onViewBe
             <div
               onClick={(e) => e.stopPropagation()}
               style={{
-                width: '375px',
-                height: 'min(82vh, 740px)',
+                width: '355px',
+                height: 'min(88vh, 780px)',
                 borderRadius: '28px',
                 border: '8px solid #1A1A1A',
                 overflow: 'hidden',
